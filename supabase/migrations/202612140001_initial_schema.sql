@@ -189,7 +189,7 @@ begin
   if coalesce(p_order->>'postal_code','') = '' or coalesce(p_order->>'street','') = '' or coalesce(p_order->>'number','') = '' or coalesce(p_order->>'district','') = '' or coalesce(p_order->>'city','') = '' or coalesce(p_order->>'state','') = '' then
     raise exception 'DELIVERY_ADDRESS_REQUIRED';
   end if;
-  if jsonb_typeof(p_order->'items') <> 'array' or jsonb_array_length(p_order->'items') = 0 then
+  if coalesce(jsonb_typeof(p_order->'items'),'') <> 'array' or jsonb_array_length(p_order->'items') = 0 then
     raise exception 'ORDER_ITEMS_REQUIRED';
   end if;
 
