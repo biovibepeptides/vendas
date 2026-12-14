@@ -1,1 +1,50 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Administração | Biovibe</title><link rel="stylesheet" href="assets/css/styles.css?v=3"><link rel="stylesheet" href="assets/css/admin.css?v=3"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script defer src="assets/js/config.js?v=1"></script><script defer src="assets/js/phone-mask.js?v=1"></script><script defer src="assets/js/admin.js?v=1"></script></head><body><header class="site-header"><a class="brand" href="./"><img src="assets/images/biovibe-logo.png" alt="Biovibe"></a><span class="admin-label">PAINEL ADMINISTRATIVO</span><a class="account-link" href="index.html">Ver loja</a></header><main class="admin-shell"><section id="admin-login" class="admin-login"><span class="eyebrow">ACESSO RESTRITO</span><h1>Administração Biovibe</h1><form id="admin-login-form"><label class="customer-field">Telefone<input name="phone" type="tel" data-phone-mask inputmode="tel" autocomplete="tel" maxlength="15" placeholder="(00) 00000-0000" required></label><label class="customer-field">Senha<input name="password" type="password" required></label><button class="button button-primary button-full">Entrar no painel</button><div id="admin-message" role="status"></div></form></section><section id="admin-app" hidden><div class="admin-heading"><div><span class="eyebrow">GESTÃO DA LOJA</span><h1>Pedidos e catálogo</h1></div><button class="button button-quiet" id="admin-logout">Sair</button></div><div class="admin-tabs"><button class="active" data-tab="orders">Pedidos</button><button data-tab="products">Produtos</button></div><section id="orders-tab"><div id="admin-orders" class="admin-orders"></div></section><section id="products-tab" hidden><form id="product-form" class="admin-product-form"><h2>Novo produto</h2><div class="admin-form-grid"><label class="customer-field">Nome<input name="name" required></label><label class="customer-field">Categoria<input name="category" value="Peptídeos" required></label><label class="customer-field">Apresentação<input name="variant_name" placeholder="Ex.: 10 mg" required></label><label class="customer-field">Preço (R$)<input name="price" type="number" min="0" step="0.01" required></label><label class="customer-field admin-wide">Descrição<textarea name="description" rows="3"></textarea></label></div><button class="button button-primary">Cadastrar produto</button><div id="product-message" role="status"></div></form><div id="admin-products" class="admin-products"></div></section></section></main><footer class="site-footer"><small>Biovibe • Administração</small></footer></body></html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Administração | Biovive Peptides</title>
+<link rel="stylesheet" href="assets/css/styles.css?v=4">
+<link rel="stylesheet" href="assets/css/admin.css?v=4">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script defer src="assets/js/config.js?v=1"></script>
+<script defer src="assets/js/phone-mask.js?v=1"></script>
+<script defer src="assets/js/admin.js?v=1"></script>
+</head>
+<body class="admin-page">
+<div class="admin-topline"><span>BIOVIVE PEPTIDES</span><span>AMBIENTE DE GESTÃO • ACESSO RESTRITO</span></div>
+<header class="site-header admin-header">
+<a class="brand" href="./" aria-label="Biovibe — página inicial"><img src="assets/images/biovibe-logo.png" alt="Biovibe"></a>
+<span class="admin-label"><span class="admin-label-dot"></span> PAINEL ADMINISTRATIVO</span>
+<a class="account-link" href="index.html">← Ver loja</a>
+</header>
+<main class="admin-shell">
+<section id="admin-login" class="admin-login-layout">
+<div class="admin-login-intro"><span class="eyebrow">GESTÃO BIOVIVE</span><h1>Controle sua operação.<br><em>Com clareza.</em></h1><p>Gerencie pedidos, atualize entregas e mantenha seu catálogo sempre organizado em um só lugar.</p><div class="admin-login-note"><span>●</span> Acesso exclusivo para administradores autorizados</div></div>
+<div class="admin-login">
+<div class="admin-login-heading"><span class="eyebrow">ÁREA SEGURA</span><h2>Entrar no painel</h2><p>Informe suas credenciais administrativas.</p></div>
+<form id="admin-login-form">
+<label class="customer-field">Telefone<input name="phone" type="tel" data-phone-mask inputmode="tel" autocomplete="tel" maxlength="15" placeholder="(00) 00000-0000" required></label>
+<label class="customer-field">Senha<input name="password" type="password" autocomplete="current-password" required placeholder="Sua senha"></label>
+<button class="button button-primary button-full">Acessar administração <span aria-hidden="true">→</span></button>
+<div id="admin-message" role="status" aria-live="polite"></div>
+</form>
+</div>
+</section>
+<section id="admin-app" hidden>
+<div class="admin-heading">
+<div><span class="eyebrow">VISÃO GERAL DA OPERAÇÃO</span><h1>Painel de gestão</h1><p>Pedidos, entregas e catálogo da sua loja.</p></div>
+<div class="admin-heading-actions"><a class="button button-quiet" href="index.html">Ver loja <span aria-hidden="true">↗</span></a><button class="button button-quiet" id="admin-logout">Sair</button></div>
+</div>
+<div class="admin-workspace">
+<aside class="admin-sidebar"><span class="admin-sidebar-label">GERENCIAMENTO</span><button class="active" data-tab="orders"><span class="admin-tab-icon">▤</span><span><b>Pedidos</b><small>Vendas e entregas</small></span></button><button data-tab="products"><span class="admin-tab-icon">◇</span><span><b>Produtos</b><small>Catálogo e preços</small></span></button><div class="admin-sidebar-foot"><span class="admin-sidebar-pulse"></span> Sistema de gestão</div></aside>
+<div class="admin-content">
+<section id="orders-tab" class="admin-tab-panel"><div class="admin-panel-heading"><div><span class="eyebrow">ACOMPANHAMENTO</span><h2>Pedidos recebidos</h2><p>Atualize frete, pagamento, status e dados de envio.</p></div></div><div id="admin-orders" class="admin-orders"></div></section>
+<section id="products-tab" class="admin-tab-panel" hidden><div class="admin-panel-heading"><div><span class="eyebrow">CATÁLOGO</span><h2>Produtos da loja</h2><p>Cadastre produtos e gerencie a disponibilidade.</p></div></div><form id="product-form" class="admin-product-form"><div class="admin-product-form-heading"><div><span class="eyebrow">NOVO ITEM</span><h2>Cadastrar produto</h2></div><span class="admin-form-tag">CATÁLOGO BIOVIVE</span></div><div class="admin-form-grid"><label class="customer-field">Nome do produto<input name="name" required placeholder="Ex.: Nome do produto"></label><label class="customer-field">Categoria<input name="category" value="Peptídeos" required></label><label class="customer-field">Apresentação<input name="variant_name" placeholder="Ex.: 10 mg" required></label><label class="customer-field">Preço (R$)<input name="price" type="number" min="0" step="0.01" required placeholder="0,00"></label><label class="customer-field admin-wide">Descrição<textarea name="description" rows="3" placeholder="Informações do produto"></textarea></label></div><div class="admin-form-actions"><button class="button button-primary">Cadastrar produto <span aria-hidden="true">→</span></button><div id="product-message" role="status" aria-live="polite"></div></div></form><div class="admin-products-heading"><h3>Produtos cadastrados</h3><span>Gerencie a disponibilidade no catálogo</span></div><div id="admin-products" class="admin-products"></div></section>
+</div>
+</div>
+</section>
+</main>
+<footer class="site-footer admin-footer"><a class="footer-brand" href="./"><img src="assets/images/biovibe-logo.png" alt="Biovibe"></a><small>Biovive Peptides • Administração segura</small></footer>
+</body>
+</html>
