@@ -3,3 +3,42 @@
 @media(max-width:1000px){.product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{padding-left:6vw;padding-right:6vw}.trust-strip{padding-left:6vw;padding-right:6vw}.catalog-section,.about-section{padding-left:6vw;padding-right:6vw}}
 @media(max-width:700px){.site-header{height:70px;padding:0 18px}.brand img{width:112px}.main-nav{display:none}.header-actions{gap:13px}.account-link{font-size:11px}.cart-trigger{padding:10px 12px;font-size:11px}.hero{padding:55px 24px 30px;grid-template-columns:1fr;min-height:auto}.hero h1{font-size:49px;max-width:500px}.hero-copy>p{font-size:13px}.hero-art{height:330px;margin-top:5px}.hero-orbit{width:280px;height:280px}.orbit-two{width:225px;height:225px}.hero-vial{width:160px;height:270px}.hero-art-caption{right:3%;bottom:5%;font-size:17px}.hero-notes{gap:13px;flex-wrap:wrap}.trust-strip{grid-template-columns:1fr 1fr;gap:18px;padding:22px 24px}.trust-strip div{border:0;padding:0!important}.catalog-section{padding:60px 18px}.section-heading{align-items:stretch;flex-direction:column}.search-box{width:100%}.catalog-toolbar{align-items:flex-start;flex-direction:column;margin:25px 0 18px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product-visual{height:175px}.product-vial{height:155px;width:100px}.product-info{padding:12px}.product-info h3{font-size:17px}.product-description{font-size:10px}.product-variant{font-size:10px;padding:8px}.product-price{font-size:13px}.product-add{padding:10px 9px;font-size:9px}.about-section{padding:45px 24px;grid-template-columns:1fr;gap:5px}.cart-drawer{padding:22px}}
 @media(max-width:380px){.product-grid{grid-template-columns:1fr}.product-visual{height:205px}.product-vial{height:180px;width:115px}.hero h1{font-size:43px}}
+
+/* BIOVIBE RESEARCH — identidade visual azul */
+:root{--ink:#10264a;--muted:#64748b;--green:#2563eb;--green-dark:#1746a2;--mint:#eaf2ff;--paper:#f5f8fd;--line:#dce5f1;--white:#fff;--gold:#78a9ee;--shadow:0 20px 55px rgba(16,38,74,.10)}
+body{background:var(--paper);color:var(--ink)}
+.announcement{background:#0b1d3a;color:#dbeafe;letter-spacing:.16em}
+.site-header{border-bottom-color:#e1e9f4;box-shadow:0 5px 24px rgba(16,38,74,.035)}
+.main-nav a:hover,.account-link:hover{color:#2563eb}
+.cart-trigger{background:#15366d}
+.cart-trigger span{background:#dbeafe;color:#15366d}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 78% 42%,rgba(96,165,250,.23),transparent 43%),radial-gradient(ellipse at 8% 10%,rgba(191,219,254,.42),transparent 38%),linear-gradient(112deg,#f8fbff,#edf4ff)}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.34;background-image:linear-gradient(rgba(37,99,235,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(37,99,235,.07) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(90deg,transparent,#000 55%,#000)}
+.eyebrow,.product-category{color:#2563eb}
+.hero h1 em{color:#2563eb}
+.hero-copy>p{color:#5b6f8e}
+.button-primary{background:#2563eb;box-shadow:0 8px 20px rgba(37,99,235,.18)}
+.button-primary:hover{background:#1746a2}
+.button-quiet{border-color:#c7d7ee;color:#18345f;background:rgba(255,255,255,.72)}
+.hero-orbit{border-color:rgba(37,99,235,.22)}
+.orbit-two{border-color:rgba(37,99,235,.25)}
+.hero-vial{filter:drop-shadow(0 25px 22px rgba(19,51,103,.22))}
+.hero-art-caption{color:#315b9a}
+.hero-art-caption span{color:#6381ad}
+.trust-strip{border-color:#e0e9f5}
+.trust-strip b{color:#5b8fe0}
+.trust-strip span{color:#506887}
+.search-box:focus-within{border-color:#7ba7ed;box-shadow:0 0 0 3px rgba(37,99,235,.08)}
+.filter-chip.active,.filter-chip:hover{background:#15366d;border-color:#15366d}
+.product-card{border-color:#dce6f3;border-radius:9px;overflow:hidden;box-shadow:0 5px 20px rgba(16,38,74,.035)}
+.product-card:hover{border-color:#9bbcf0;box-shadow:0 18px 40px rgba(16,38,74,.12)}
+.product-visual{background:radial-gradient(circle at 50% 42%,#fff 0,#edf4ff 52%,#e2edfc 100%)}
+.product-add{background:#eaf2ff;color:#1746a2;border-radius:4px}
+.product-add:hover{background:#2563eb;color:#fff}
+.about-section{background:linear-gradient(120deg,#eaf2ff,#f3f7ff);border-top:1px solid #dce8f8}
+.about-section .eyebrow{color:#2563eb}
+.site-footer{background:#0b1d3a}
+.drawer-head,.cart-footer{border-color:#e2eaf5}
+.icon-button{background:#edf4ff;color:#15366d}
+.toast{background:#15366d}
+@media(max-width:700px){.hero:before{background-size:32px 32px}.product-card{border-radius:7px}}
