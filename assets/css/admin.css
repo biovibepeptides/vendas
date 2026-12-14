@@ -8,3 +8,49 @@
 .admin-order-form input,.admin-order-form select{border-radius:4px;background:#fbfdff}
 .admin-order-form input:focus,.admin-order-form select:focus{outline:0;border-color:#5b93e8;box-shadow:0 0 0 3px rgba(37,99,235,.08)}
 .order-status{color:#1746a2;background:#eaf2ff;border:1px solid #d8e7ff;border-radius:20px;padding:7px 10px;font-size:10px}
+
+
+/* Login administrativo: campos em coluna e máscara de telefone alinhada */
+#admin-login-form{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:16px;
+  width:100%;
+}
+#admin-login-form .customer-field{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:7px;
+  width:100%;
+  min-width:0;
+  color:#425675;
+  font-size:12px;
+  font-weight:700;
+}
+#admin-login-form .customer-field input{
+  display:block;
+  width:100%;
+  min-width:0;
+  height:48px;
+  padding:0 14px;
+  border:1px solid #d5e0ef;
+  border-radius:7px;
+  background:#fbfdff;
+  color:#10264a;
+  font:500 14px/1.2 inherit;
+  box-sizing:border-box;
+}
+#admin-login-form .customer-field input:focus{
+  outline:0;
+  border-color:#5792e8;
+  box-shadow:0 0 0 3px rgba(37,99,235,.10);
+}
+#admin-login-form .button{
+  width:100%;
+  margin-top:2px;
+}
+#admin-login-form #admin-message{
+  min-height:16px;
+  margin:0;
+}
