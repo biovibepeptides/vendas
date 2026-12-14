@@ -120,3 +120,10 @@
  .customer-footer{flex-direction:column;gap:12px;text-align:center}
 }
 [hidden]{display:none!important}
+
+/* Estados dos pedidos */
+.order-status[data-status="delivered"]{background:#eaf8f0;border-color:#ccebd9;color:#187044}
+.order-status[data-status="shipped"]{background:#edf5ff;border-color:#d3e6ff;color:#075fc8}
+.order-status[data-status="cancelled"],.order-status[data-status="refunded"]{background:#fff1f0;border-color:#f7d7d4;color:#b42318}
+.order-status[data-status="payment_review"]{background:#fff8e8;border-color:#f4e4b8;color:#946200}
+.order-status[data-status="pending_freight"],.order-status[data-status="freight_quoted"],.order-status[data-status="awaiting_payment"]{background:#fff8e8;border-color:#f4e4b8;color:#946200}
