@@ -154,3 +154,6 @@ body{background:var(--paper);color:var(--ink)}
 .hero-vial-label small{position:absolute;top:calc(100% + 17px);left:0;width:100%;margin:0;font:800 8px/1.2 "DM Sans",sans-serif;letter-spacing:.8px;text-align:center;color:#17243b}
 @media(max-width:900px){.hero-art{height:440px}.hero-real-vial{width:330px;height:495px}.hero-vial-label{left:20%;top:39%;width:60%;height:35%}.hero-vial-logo{height:56px}.hero-vial-label b{font-size:16px}.hero-vial-label strong{font-size:20px}.hero-vial-label small{top:calc(100% + 13px);font-size:7px}}
 @media(max-width:700px){.hero-art{height:360px;margin-top:8px}.hero-real-vial{width:300px;height:450px;transform:scale(.96)}.hero-vial-label{left:20%;top:39%;width:60%;height:35%;padding:8px 6px}.hero-vial-logo{height:46px;margin-bottom:8px}.hero-vial-label b{font-size:14px}.hero-vial-label strong{font-size:17px;margin-top:7px}.hero-vial-label small{top:calc(100% + 10px);font-size:6px;letter-spacing:.6px}}
+
+/* Mantém as cores originais da logo no rótulo do vial (sobrepõe o filtro legado). */
+.hero-vial-label img.hero-vial-logo{filter:none!important;}
