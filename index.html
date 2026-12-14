@@ -3,17 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#102a27">
+  <meta name="theme-color" content="#10264a">
   <meta name="description" content="Biovibe — catálogo de produtos para pesquisa, com pedidos e atendimento pelo WhatsApp.">
   <title>Biovibe | Loja</title>
   <link rel="icon" href="assets/images/biovibe-logo.png">
-  <link rel="stylesheet" href="assets/css/styles.css?v=1">
+  <link rel="stylesheet" href="assets/css/styles.css?v=2">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="assets/js/config.js?v=1"></script>
-  <script defer src="assets/js/app.js?v=1"></script>
+  <script defer src="assets/js/phone-mask.js?v=1"></script>
+  <script defer src="assets/js/app.js?v=2"></script>
 </head>
 <body>
-  <div class="announcement">Biovibe • Catálogo e atendimento direto pelo WhatsApp</div>
+  <div class="announcement">BIOVIBE RESEARCH • Catálogo especializado em materiais peptídicos</div>
   <header class="site-header">
     <a class="brand" href="./" aria-label="Biovibe início"><img src="assets/images/biovibe-logo.png" alt="Biovibe"></a>
     <nav class="main-nav" aria-label="Navegação principal">
@@ -28,28 +29,28 @@
   <main>
     <section class="hero">
       <div class="hero-copy">
-        <span class="eyebrow">BIOVIBE • CATÁLOGO ONLINE</span>
-        <h1>Seu próximo pedido, <em>mais simples.</em></h1>
-        <p>Explore o catálogo, escolha as apresentações e envie seu pedido para atendimento pelo WhatsApp.</p>
+        <span class="eyebrow">BIOVIBE RESEARCH • CATÁLOGO TÉCNICO</span>
+        <h1>Ciência em foco. <em>Pesquisa em evolução.</em></h1>
+        <p>Explore nosso catálogo de materiais peptídicos destinados exclusivamente à pesquisa. Consulte apresentações, organize seu pedido e receba atendimento especializado.</p>
         <div class="hero-actions"><a class="button button-primary" href="#catalogo">Explorar produtos</a><a class="button button-quiet" href="cliente.html">Acompanhar pedido</a></div>
-        <div class="hero-notes"><span>Compra por unidade</span><span>Pedido acompanhado na sua conta</span></div>
+        <div class="hero-notes"><span>Apresentações por unidade</span><span>Pedidos acompanhados na sua conta</span></div>
       </div>
-      <div class="hero-art" aria-hidden="true"><div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div><div class="hero-vial"><img src="assets/images/vial-base-biolife.png" alt=""><div class="hero-vial-label"><img src="assets/images/biovibe-logo.png" alt=""><span>BIOVIBE</span><small>FOR RESEARCH USE</small></div></div><div class="hero-art-caption">BIOVIBE<br><span>RESEARCH CATALOG</span></div></div>
+      <div class="hero-art" aria-hidden="true"><div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div><div class="hero-vial"><img src="assets/images/vial-base-biolife.png" alt=""><div class="hero-vial-label"><img src="assets/images/biovibe-logo.png" alt=""><span>BIOVIBE</span><small>FOR RESEARCH USE</small></div></div><div class="hero-art-caption">PEPTIDE<br><span>RESEARCH MATERIALS</span></div></div>
     </section>
 
     <section class="trust-strip" aria-label="Informações da loja"><div><b>01</b><span>Escolha seus produtos</span></div><div><b>02</b><span>Revise o carrinho</span></div><div><b>03</b><span>Finalize pelo WhatsApp</span></div><div><b>04</b><span>Acompanhe seu pedido</span></div></section>
 
     <section class="catalog-section" id="catalogo">
-      <div class="section-heading"><div><span class="eyebrow">NOSSO CATÁLOGO</span><h2>Produtos Biovibe</h2><p>Consulte as apresentações e os detalhes disponíveis.</p></div><label class="search-box"><span>⌕</span><input id="product-search" type="search" placeholder="Buscar produto..." aria-label="Buscar produto"></label></div>
+      <div class="section-heading"><div><span class="eyebrow">CATÁLOGO DE PESQUISA</span><h2>Materiais peptídicos</h2><p>Consulte as apresentações, especificações e informações disponíveis para cada item.</p></div><label class="search-box"><span>⌕</span><input id="product-search" type="search" placeholder="Buscar produto..." aria-label="Buscar produto"></label></div>
       <div class="catalog-toolbar"><div id="category-filters" class="category-filters"><button class="filter-chip active" data-category="all">Todos</button></div><span id="catalog-count" class="catalog-count">Carregando catálogo…</span></div>
       <div id="product-grid" class="product-grid"><div class="catalog-loading">Carregando produtos...</div></div>
       <div id="catalog-empty" class="empty-state" hidden>Nenhum produto encontrado.</div>
     </section>
 
-    <section class="about-section" id="sobre"><div><span class="eyebrow">BIOVIBE</span><h2>Uma experiência de compra organizada.</h2></div><p>Consulte as informações de cada item, monte seu carrinho e acompanhe as atualizações do pedido em sua área do cliente. O atendimento e a confirmação do pagamento são realizados pelo WhatsApp.</p></section>
+    <section class="about-section" id="sobre"><div><span class="eyebrow">BIOVIBE</span><h2>Pesquisa exige informação e rastreabilidade.</h2></div><p>Uma experiência de compra clara e organizada para materiais destinados exclusivamente à pesquisa. Consulte os dados disponibilizados para cada produto, monte seu pedido e acompanhe cada atualização pela sua área do cliente. Atendimento e confirmação do pagamento pelo WhatsApp.</p></section>
   </main>
 
-  <footer class="site-footer"><a class="footer-brand" href="./"><img src="assets/images/biovibe-logo.png" alt="Biovibe"></a><p>Biovibe • Catálogo online</p><small>Produtos destinados exclusivamente à pesquisa. Não destinados ao uso humano ou veterinário.</small></footer>
+  <footer class="site-footer"><a class="footer-brand" href="./"><img src="assets/images/biovibe-logo.png" alt="Biovibe"></a><p>Biovibe Research • Materiais destinados à pesquisa</p><small>Produtos destinados exclusivamente à pesquisa. Não destinados ao uso humano ou veterinário.</small></footer>
 
   <div class="drawer-backdrop" id="cart-backdrop" hidden></div>
   <aside class="cart-drawer" id="cart-drawer" aria-label="Carrinho de compras" aria-hidden="true">
