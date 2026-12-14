@@ -42,3 +42,103 @@ body{background:var(--paper);color:var(--ink)}
 .icon-button{background:#edf4ff;color:#15366d}
 .toast{background:#15366d}
 @media(max-width:700px){.hero:before{background-size:32px 32px}.product-card{border-radius:7px}}
+
+
+/* BIOVIBE — hero inspirado na identidade da compra coletiva */
+.announcement{
+  min-height:34px;
+  background:#061a3b;
+  color:#dceaff;
+  letter-spacing:1.35px;
+  font-weight:800;
+}
+.site-header{
+  background:#fff;
+  border-bottom:1px solid #e1e9f4;
+}
+.hero{
+  min-height:555px;
+  color:#fff;
+  background:
+    radial-gradient(ellipse at 77% 44%,#124c94 0,transparent 43%),
+    radial-gradient(ellipse at 12% 8%,rgba(27,104,190,.22),transparent 38%),
+    linear-gradient(112deg,#061a3b 0%,#09295b 54%,#061a3b 100%);
+}
+.hero:before{
+  opacity:.22;
+  background-image:
+    linear-gradient(rgba(128,191,255,.10) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(128,191,255,.10) 1px,transparent 1px);
+  background-size:48px 48px;
+  mask-image:linear-gradient(90deg,transparent,#000 45%,#000);
+}
+.hero .eyebrow{color:#a8d8ff}
+.hero h1{color:#fff}
+.hero h1 em{color:#58baff}
+.hero-copy>p{color:#c4d4e9}
+.hero-notes{color:#b6c9e2}
+.hero-notes span:before{color:#58baff}
+.button-primary{
+  background:linear-gradient(115deg,#0875e8,#0751b8);
+  box-shadow:0 8px 20px rgba(0,91,190,.28);
+}
+.button-primary:hover{background:#0751b8}
+.button-quiet{
+  border-color:rgba(255,255,255,.42);
+  color:#fff;
+  background:rgba(255,255,255,.07);
+}
+.hero-orbit{border-color:rgba(94,186,255,.22)}
+.orbit-two{border-color:rgba(94,186,255,.27)}
+.hero-vial{filter:drop-shadow(0 25px 25px rgba(0,0,0,.42))}
+.hero-art-caption{color:#8fcaff}
+.hero-art-caption span{color:#b5d9ff}
+
+/* Catálogo com a mesma linguagem visual dos cards da compra coletiva */
+.product-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.product-card{
+  border:1px solid #e1e7ef;
+  border-radius:12px;
+  overflow:hidden;
+  background:#fff;
+  box-shadow:0 5px 20px rgba(16,38,74,.035);
+}
+.product-card:hover{
+  border-color:#9fc4f2;
+  box-shadow:0 18px 40px rgba(16,38,74,.12);
+}
+.product-visual{
+  height:205px;
+  background:linear-gradient(145deg,#f2f5f9,#e3eaf4);
+}
+.product-visual:before{
+  content:"";
+  position:absolute;
+  width:160px;
+  height:160px;
+  border:1px solid #c8d5e5;
+  border-radius:50%;
+  box-shadow:0 0 0 20px rgba(255,255,255,.32),0 0 0 42px rgba(255,255,255,.22);
+}
+.product-vial{z-index:1}
+.product-info{padding:18px}
+.product-info h3{font-family:Manrope,"DM Sans",sans-serif;font-weight:800}
+.product-add{
+  border-radius:8px;
+  background:#eaf2ff;
+  color:#1746a2;
+}
+.product-add:hover{background:#0873df;color:#fff}
+@media(max-width:1000px){
+  .product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:700px){
+  .hero{background:
+    radial-gradient(ellipse at 78% 35%,#124c94 0,transparent 48%),
+    linear-gradient(112deg,#061a3b,#09295b 58%,#061a3b)}
+  .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .product-card{border-radius:8px}
+}
+@media(max-width:380px){
+  .product-grid{grid-template-columns:1fr}
+}
