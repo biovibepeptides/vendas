@@ -1,1 +1,56 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Minha conta | Biovibe</title><link rel="stylesheet" href="assets/css/styles.css?v=3"><link rel="stylesheet" href="assets/css/cliente.css?v=2"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script defer src="assets/js/config.js?v=1"></script><script defer src="assets/js/phone-mask.js?v=1"></script><script defer src="assets/js/cliente.js?v=1"></script></head><body><header class="site-header"><a class="brand" href="./"><img src="assets/images/biovibe-logo.png" alt="Biovibe"></a><a class="account-link" href="index.html">← Voltar à loja</a></header><main class="customer-shell"><section id="auth-view" class="auth-panel"><span class="eyebrow">ÁREA DO CLIENTE</span><h1>Acompanhe seus pedidos.</h1><p>Entre na sua conta para consultar o andamento, os valores de frete e os códigos de rastreamento.</p><div class="auth-tabs"><button type="button" class="active" data-auth-tab="login">Entrar</button><button type="button" data-auth-tab="signup">Criar conta</button></div><form id="auth-form"><label class="customer-field">Nome completo <input name="full_name" autocomplete="name" maxlength="120"></label><label class="customer-field">Telefone <input name="phone" autocomplete="tel" data-phone-mask inputmode="tel" required placeholder="(00) 00000-0000"></label><label class="customer-field">Senha <input name="password" type="password" autocomplete="current-password" required minlength="6"></label><button class="button button-primary button-full" id="auth-submit">Entrar</button><div id="auth-message" role="status"></div></form></section><section id="orders-view" hidden><div class="customer-heading"><div><span class="eyebrow">MINHA CONTA</span><h1>Olá, <span id="customer-name">cliente</span>.</h1><p>Acompanhe os pedidos registrados em sua conta.</p></div><button class="button button-quiet" id="sign-out">Sair</button></div><div id="orders-list" class="orders-list"></div></section></main><footer class="site-footer"><a class="footer-brand" href="./"><img src="assets/images/biovibe-logo.png" alt="Biovibe"></a><small>Produtos destinados exclusivamente à pesquisa. Não destinados ao uso humano ou veterinário.</small></footer></body></html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Minha conta | Biovibe Peptides</title>
+<link rel="stylesheet" href="assets/css/styles.css?v=4">
+<link rel="stylesheet" href="assets/css/cliente.css?v=3">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script defer src="assets/js/config.js?v=1"></script>
+<script defer src="assets/js/phone-mask.js?v=1"></script>
+<script defer src="assets/js/cliente.js?v=2"></script>
+</head>
+<body class="customer-page">
+<div class="customer-topline"><span>BIOVIVE PEPTIDES</span><span>ÁREA EXCLUSIVA DO CLIENTE</span></div>
+<header class="site-header customer-header">
+<a class="brand" href="./" aria-label="Biovibe — página inicial"><img src="assets/images/biovibe-logo.png" alt="Biovibe"></a>
+<nav class="customer-nav" aria-label="Navegação principal"><a href="index.html">Loja</a><a href="index.html#catalogo">Catálogo</a></nav>
+<a class="account-link" href="index.html"><span aria-hidden="true">←</span> Voltar à loja</a>
+</header>
+<main class="customer-shell">
+<section id="auth-view" class="auth-layout">
+<div class="auth-intro">
+<span class="eyebrow">SUA CONTA BIOVIVE</span>
+<h1>Seu pedido.<br><em>Sempre por perto.</em></h1>
+<p>Acesse sua conta para acompanhar cada etapa, consultar os valores e encontrar as informações de envio dos seus pedidos.</p>
+<div class="auth-benefits">
+<div><span class="benefit-icon">01</span><span><b>Acompanhe seus pedidos</b><small>Status e atualizações em um só lugar.</small></span></div>
+<div><span class="benefit-icon">02</span><span><b>Consulte seu rastreamento</b><small>Informações de entrega sempre acessíveis.</small></span></div>
+</div>
+</div>
+<div class="auth-panel">
+<div class="auth-panel-heading"><span class="eyebrow">ACESSO DO CLIENTE</span><h2>Bem-vindo à Biovibe.</h2><p>Entre ou crie sua conta para continuar.</p></div>
+<div class="auth-tabs"><button type="button" class="active" data-auth-tab="login">Entrar</button><button type="button" data-auth-tab="signup">Criar conta</button></div>
+<form id="auth-form">
+<label class="customer-field">Nome completo <input name="full_name" autocomplete="name" maxlength="120" placeholder="Como podemos te chamar?"></label>
+<label class="customer-field">Telefone <input name="phone" autocomplete="tel" data-phone-mask inputmode="tel" required placeholder="(00) 00000-0000"></label>
+<label class="customer-field">Senha <input name="password" type="password" autocomplete="current-password" required minlength="6" placeholder="Sua senha de acesso"></label>
+<button class="button button-primary button-full" id="auth-submit">Entrar na minha conta <span aria-hidden="true">→</span></button>
+<div id="auth-message" role="status" aria-live="polite"></div>
+</form>
+<p class="auth-legal">Seus dados são utilizados para gerenciar sua conta e seus pedidos.</p>
+</div>
+</section>
+<section id="orders-view" class="orders-dashboard" hidden>
+<div class="customer-heading">
+<div><span class="eyebrow">PAINEL DO CLIENTE</span><h1>Olá, <span id="customer-name">cliente</span>.</h1><p>Que bom ter você por aqui. Veja o andamento das suas compras.</p></div>
+<div class="customer-heading-actions"><a class="button button-primary" href="index.html">Explorar catálogo <span aria-hidden="true">→</span></a><button class="button button-quiet" id="sign-out">Sair da conta</button></div>
+</div>
+<div class="orders-section-heading"><div><span class="eyebrow">HISTÓRICO DE COMPRAS</span><h2>Meus pedidos</h2></div><span class="orders-note">Seus pedidos e atualizações em um só lugar</span></div>
+<div id="orders-list" class="orders-list"></div>
+</section>
+</main>
+<footer class="site-footer customer-footer"><a class="footer-brand" href="./"><img src="assets/images/biovibe-logo.png" alt="Biovibe"></a><small>Produtos destinados exclusivamente à pesquisa. Não destinados ao uso humano ou veterinário.</small></footer>
+</body>
+</html>
