@@ -38,7 +38,10 @@
   border-radius:7px;
   background:#fbfdff;
   color:#10264a;
-  font:500 14px/1.2 inherit;
+  font-family:inherit;
+  font-size:14px;
+  font-weight:500;
+  line-height:1.2;
   box-sizing:border-box;
 }
 #admin-login-form .customer-field input:focus{
