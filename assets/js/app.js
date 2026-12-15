@@ -17,6 +17,7 @@
     $("#category-filters").innerHTML = ['<button class="filter-chip active" data-category="all">Todos</button>', ...categories.map(category => '<button class="filter-chip" data-category="' + escapeHtml(category) + '">' + escapeHtml(category) + '</button>')].join("");
     $("#category-filters").querySelectorAll("button").forEach(button => button.classList.toggle("active", button.dataset.category === state.category));
   }
+  let heroVialNameTimer = null;
   function renderProductTicker() {
     const track = $("#product-ticker-track");
     if (!track) return;
@@ -27,7 +28,23 @@
     track.innerHTML = markup;
     track.setAttribute("aria-label", "Produtos do catálogo: " + items.join(", "));
     const vialTrack = $("#hero-vial-products");
-    if (vialTrack) vialTrack.innerHTML = markup;
+    if (!vialTrack) return;
+    if (heroVialNameTimer) clearInterval(heroVialNameTimer);
+    let current = 0;
+    vialTrack.innerHTML = '<span class="hero-vial-product-name">' + escapeHtml(items[0].toUpperCase()) + '</span>';
+    vialTrack.setAttribute("aria-label", "Peptídeo em destaque: " + items[0]);
+    if (items.length < 2) return;
+    heroVialNameTimer = setInterval(() => {
+      const label = vialTrack.querySelector(".hero-vial-product-name");
+      if (!label) return;
+      label.classList.add("is-changing");
+      setTimeout(() => {
+        current = (current + 1) % items.length;
+        label.textContent = items[current].toUpperCase();
+        vialTrack.setAttribute("aria-label", "Peptídeo em destaque: " + items[current]);
+        label.classList.remove("is-changing");
+      }, 220);
+    }, 2200);
   }
   function renderProducts() {
     const products = filteredProducts();
