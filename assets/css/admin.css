@@ -213,3 +213,5 @@
 .admin-product-picker select{width:min(100%,360px);height:39px;padding:0 11px;border:1px solid #dce5f1;border-radius:7px;background:#fbfdff;color:#17345f;font:500 11px Inter,ui-sans-serif,system-ui,sans-serif}
 .admin-product-picker select:focus{outline:none;border-color:#6ba4ef;box-shadow:0 0 0 3px rgba(37,99,235,.08)}
 @media(max-width:700px){.admin-product-picker{align-items:stretch;flex-direction:column}.admin-product-picker select{width:100%}}
+
+.admin-product-edit{margin-right:0!important}.admin-variant-actions{flex-wrap:wrap}.admin-variant-actions .button{white-space:nowrap}
