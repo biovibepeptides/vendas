@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Administração | Biovive Peptides</title>
 <link rel="stylesheet" href="assets/css/styles.css?v=4">
-<link rel="stylesheet" href="assets/css/admin.css?v=6">
+<link rel="stylesheet" href="assets/css/admin.css?v=7">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script defer src="assets/js/config.js?v=1"></script>
 <script defer src="assets/js/phone-mask.js?v=1"></script>
-<script defer src="assets/js/admin.js?v=3"></script>
+<script defer src="assets/js/admin.js?v=4"></script>
 </head>
 <body class="admin-page">
 <div class="admin-topline"><span>BIOVIVE PEPTIDES</span><span>AMBIENTE DE GESTÃO • ACESSO RESTRITO</span></div>
@@ -43,10 +43,10 @@
 <section id="products-tab" class="admin-tab-panel" hidden>
 <div class="admin-panel-heading"><div><span class="eyebrow">CATÁLOGO</span><h2>Produtos da loja</h2><p>Cadastre os produtos e depois adicione suas variações e preços.</p></div><button type="button" class="button button-primary" id="open-product-modal">＋ Adicionar produto</button></div>
 <div class="admin-products-heading"><h3>Produtos cadastrados</h3><span>Selecione um produto para gerenciar suas variações</span></div>
-<div id="admin-products" class="admin-products"></div>
+<div id="admin-products" class="admin-products" aria-live="polite"><div class="admin-empty">Carregando produtos...</div></div>
 <section class="admin-variants-panel">
 <div class="admin-variants-heading"><div><span class="eyebrow">APRESENTAÇÕES E PREÇOS</span><h3>Variações do produto</h3><p id="selected-product-hint">Selecione um produto para visualizar as variações.</p><label class="admin-product-picker">Produto selecionado<select id="variant-product-select" aria-label="Selecionar produto"><option value="">Selecione um produto</option></select></label></div><button type="button" class="button button-primary" id="open-variant-modal" disabled>＋ Adicionar variação</button></div>
-<div id="admin-variants" class="admin-variants"><div class="admin-empty">Selecione um produto acima.</div></div>
+<div id="admin-variants" class="admin-variants" aria-live="polite"><div class="admin-empty">Selecione um produto acima.</div></div>
 </section>
 </section>
 </div>
