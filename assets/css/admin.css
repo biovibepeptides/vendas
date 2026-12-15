@@ -223,3 +223,50 @@
 .admin-product-select{flex:1 1 220px}
 .admin-product-edit{flex:0 0 auto}
 @media(max-width:700px){.admin-product{gap:8px;padding:10px}.admin-product-select{flex-basis:100%;padding:7px 4px}.admin-product-edit,.admin-product-toggle{flex:1 1 auto;margin:0!important}.admin-variant-actions .admin-variant-edit{flex:1 1 100%}}
+
+
+/* Refinamento dos cards da listagem de produtos */
+.admin-products{gap:12px}
+.admin-products .admin-product{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-height:86px;
+  padding:12px 14px!important;
+  border-radius:12px;
+}
+.admin-products .admin-product-select{
+  min-height:60px;
+  padding:10px 8px!important;
+  border-radius:8px;
+}
+.admin-products .admin-product-select-main{gap:7px}
+.admin-products .admin-product-select-main strong{font-size:13px;line-height:1.45}
+.admin-products .admin-product-select-main small{font-size:10px;line-height:1.5}
+.admin-products .admin-product-count{font-size:10px}
+.admin-products .admin-product-edit,
+.admin-products .admin-product-toggle{
+  min-height:38px!important;
+  margin:0!important;
+  padding:0 13px!important;
+  border-radius:7px;
+}
+.admin-products .admin-product.is-selected{background:#f8fbff}
+@media(max-width:700px){
+  .admin-products{gap:11px}
+  .admin-products .admin-product{
+    min-height:0;
+    padding:12px!important;
+    gap:9px;
+  }
+  .admin-products .admin-product-select{
+    flex-basis:100%;
+    min-height:58px;
+    padding:9px 7px!important;
+  }
+  .admin-products .admin-product-edit,
+  .admin-products .admin-product-toggle{
+    min-height:39px!important;
+    flex:1 1 calc(50% - 5px);
+  }
+}
