@@ -54,3 +54,14 @@
 .checkout-message.success:not(:empty){border-color:#cce8d8;background:#f2fbf5;color:#26764c}
 @media(max-width:800px){.checkout-layout{grid-template-columns:1fr}.checkout-summary{grid-row:1;position:static}}
 @media(max-width:600px){.checkout-shell{padding:28px 14px 55px}.checkout-heading{padding:26px 22px;border-radius:12px}.checkout-heading h1{font-size:40px}.checkout-heading:after{right:-95px}.checkout-assurance{gap:9px 14px;font-size:9px}.checkout-panel,.checkout-summary{padding:19px 17px}.panel-heading{margin-bottom:18px}.form-grid{grid-template-columns:1fr;gap:14px}.field-full{grid-column:auto}.checkout-summary{grid-row:auto}}
+
+/* Consulta e preenchimento de CEP */
+.cep-control{display:flex;gap:8px;align-items:stretch}
+.cep-control input{min-width:0;flex:1}
+.cep-lookup{flex:0 0 auto;padding:0 14px;border:1px solid #cfe0f5;border-radius:7px;background:#edf5ff;color:#1768bd;font:800 10px Manrope,Inter,sans-serif;cursor:pointer;transition:.18s}
+.cep-lookup:hover{background:#dcecff;border-color:#9fc4ef}
+.cep-lookup:disabled{opacity:.55;cursor:wait}
+.cep-feedback{min-height:14px;color:#8192a9;font-size:9px;font-weight:500;line-height:1.5}
+.cep-feedback.success{color:#26764c}
+.cep-feedback.error{color:#b54747}
+@media(max-width:420px){.cep-control{flex-wrap:wrap}.cep-lookup{min-height:40px}}
