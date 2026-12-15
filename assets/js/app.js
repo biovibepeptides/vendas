@@ -37,13 +37,9 @@
     heroVialNameTimer = setInterval(() => {
       const label = vialTrack.querySelector(".hero-vial-product-name");
       if (!label) return;
-      label.classList.add("is-changing");
-      setTimeout(() => {
-        current = (current + 1) % items.length;
-        label.textContent = items[current].toUpperCase();
-        vialTrack.setAttribute("aria-label", "Peptídeo em destaque: " + items[current]);
-        label.classList.remove("is-changing");
-      }, 220);
+      current = (current + 1) % items.length;
+      label.textContent = items[current].toUpperCase();
+      vialTrack.setAttribute("aria-label", "Peptídeo em destaque: " + items[current]);
     }, 2200);
   }
   function renderProducts() {
