@@ -61,6 +61,7 @@
 <label class="customer-field">Nome do produto<input name="name" required maxlength="120" placeholder="Ex.: Nome do produto"></label>
 <label class="customer-field">Categoria<input name="category" value="Peptídeos" required></label>
 <label class="customer-field">Descrição<textarea name="description" rows="4" placeholder="Informações do produto"></textarea></label>
+<label class="customer-field">Status do produto<select name="active"><option value="true">Ativo — visível na loja</option><option value="false">Inativo — oculto na loja</option></select></label>
 </div>
 <div class="admin-modal-actions"><span id="product-message" role="status" aria-live="polite"></span><button type="button" class="button button-quiet" data-close-modal>Cancelar</button><button class="button button-primary" id="product-submit">Salvar produto <span aria-hidden="true">→</span></button></div>
 </form>
