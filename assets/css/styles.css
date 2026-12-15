@@ -402,3 +402,56 @@ body{background:var(--paper);color:var(--ink)}
 
 /* Troca direta dos nomes no vial, sem animação ou deslocamento. */
 .hero-vial-label .hero-vial-product-name,.hero-vial-label .hero-vial-product-name.is-changing{opacity:1;transform:none;transition:none;}
+
+
+/* Nome do produto no vial: posição central fixa, sem deslocamento entre nomes. */
+.hero-vial-label .hero-vial-product-window{
+  position:relative;
+  display:block;
+  width:100%;
+  height:32px;
+  min-height:32px;
+  margin:10px 0 0;
+  padding:0;
+  overflow:hidden;
+}
+.hero-vial-label .hero-vial-product-track{
+  position:absolute;
+  inset:0;
+  display:grid;
+  width:100%;
+  height:100%;
+  min-width:0;
+  margin:0;
+  padding:0;
+  place-items:center;
+}
+.hero-vial-label .hero-vial-product-name{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  max-width:100%;
+  height:100%;
+  margin:0;
+  padding:0;
+  text-align:center;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  line-height:1.05;
+  opacity:1;
+  transform:none;
+  transition:none;
+}
+.hero-vial-label .hero-vial-product-name.is-changing{
+  opacity:1;
+  transform:none;
+}
+@media(max-width:900px){
+  .hero-vial-label .hero-vial-product-window{height:29px;min-height:29px}
+}
+@media(max-width:700px){
+  .hero-vial-label .hero-vial-product-window{height:25px;min-height:25px}
+}
