@@ -23,10 +23,38 @@
     $("#catalog-empty").hidden = products.length > 0;
     $("#product-grid").innerHTML = products.map(product => {
       const variants = variantsOf(product);
-      const options = variants.map((variant, index) => '<option value="' + escapeHtml(variant.id) + '" data-price="' + Number(variant.price || 0) + '">' + escapeHtml(variant.name || [variant.quantity_value, variant.quantity_unit].filter(Boolean).join(" ")) + ' • ' + money(variant.price) + '</option>').join("");
-      const first = variants[0];
-      return '<article class="product-card"><div class="product-visual"><div class="product-vial"><img src="assets/images/vial-base-biolife.png" alt=""><div class="product-vial-label"><img src="assets/images/biovibe-logo.png" alt=""><strong>' + escapeHtml(product.name) + '</strong><small>FOR RESEARCH USE</small></div></div></div><div class="product-info"><span class="product-category">' + escapeHtml(product.category || "Biovibe") + '</span><h3>' + escapeHtml(product.name) + '</h3><p class="product-description">' + escapeHtml(product.short_description || product.description || "Consulte os detalhes e apresentações disponíveis.") + '</p>' + (variants.length ? '<select class="product-variant" aria-label="Apresentação de ' + escapeHtml(product.name) + '" data-variant-select>' + options + '</select><div class="product-bottom"><strong class="product-price" data-price-label>' + money(first?.price) + '</strong><button class="product-add" data-add-product="' + escapeHtml(product.id) + '" data-variant="' + escapeHtml(first?.id || "") + '" ' + (!first ? "disabled" : "") + '>Adicionar +</button></div>' : '<p class="product-description">Apresentações indisponíveis no momento.</p>') + '</div></article>';
+      const startingPrice = variants.length ? Math.min(...variants.map(v => Number(v.price || 0))) : null;
+      return '<article class="product-card"><button type="button" class="product-card-open" data-open-product="' + escapeHtml(product.id) + '" aria-label="Ver detalhes de ' + escapeHtml(product.name) + '"><div class="product-visual"><div class="product-vial"><img src="assets/images/vial-base-biolife.png" alt=""><div class="product-vial-label"><img src="assets/images/biovibe-logo.png" alt=""><strong>' + escapeHtml(product.name) + '</strong><small>FOR RESEARCH USE</small></div></div></div><div class="product-info"><span class="product-category">' + escapeHtml(product.category || "Biovibe") + '</span><h3>' + escapeHtml(product.name) + '</h3><p class="product-description">' + escapeHtml(product.short_description || product.description || "Consulte os detalhes e apresentações disponíveis.") + '</p><span class="product-card-cta">' + (variants.length ? "Ver apresentações e detalhes" : "Consultar produto") + ' <b>→</b></span><div class="product-card-price">' + (variants.length ? "A partir de " + money(startingPrice) : "Sem apresentações disponíveis") + '</div></div></button></article>';
     }).join("");
+  }
+  let detailProductId = null;
+  let detailQuantity = 1;
+  function selectedDetailVariant() {
+    const product = state.products.find(p => p.id === detailProductId);
+    return variantsOf(product || {}).find(v => v.id === $("#detail-variant-select").value) || null;
+  }
+  function updateProductDetail() {
+    const variant = selectedDetailVariant();
+    $("#detail-product-price").textContent = variant ? money(variant.price) : "Indisponível";
+    $("#detail-add-cart").disabled = !variant;
+    $("#detail-qty").textContent = detailQuantity;
+  }
+  function openProductDetail(productId) {
+    const product = state.products.find(p => p.id === productId);
+    if (!product) return;
+    detailProductId = productId;
+    detailQuantity = 1;
+    const variants = variantsOf(product);
+    $("#detail-product-category").textContent = product.category || "BIOVIBE RESEARCH";
+    $("#detail-product-name").textContent = product.name;
+    $("#detail-vial-name").textContent = product.name;
+    $("#detail-product-description").textContent = product.description || product.short_description || "Consulte as apresentações disponíveis para este produto.";
+    $("#detail-variant-select").innerHTML = variants.map(v => '<option value="' + escapeHtml(v.id) + '">' + escapeHtml(v.name || [v.quantity_value, v.quantity_unit].filter(Boolean).join(" ")) + ' — ' + money(v.price) + '</option>').join("");
+    $("#detail-variant-select").disabled = !variants.length;
+    $("#detail-qty-minus").disabled = true;
+    $("#detail-qty-plus").disabled = !variants.length;
+    updateProductDetail();
+    $("#product-detail-modal").showModal();
   }
   function renderCart() {
     const count = state.cart.reduce((sum, item) => sum + item.quantity, 0);
@@ -61,19 +89,27 @@
   document.addEventListener("click", event => {
     const filter = event.target.closest("[data-category]");
     if (filter) { state.category = filter.dataset.category; renderFilters(); renderProducts(); }
+    const openProduct = event.target.closest("[data-open-product]");
+    if (openProduct) { openProductDetail(openProduct.dataset.openProduct); return; }
+    if (event.target.closest("[data-close-product-detail]")) $("#product-detail-modal").close();
     const add = event.target.closest("[data-add-product]");
     if (add) addToCart(add.dataset.addProduct, add.dataset.variant);
+    if (event.target.closest("#detail-qty-minus")) { detailQuantity = Math.max(1, detailQuantity - 1); updateProductDetail(); }
+    if (event.target.closest("#detail-qty-plus")) { detailQuantity += 1; updateProductDetail(); }
+    if (event.target.closest("#detail-add-cart")) {
+      const variant = selectedDetailVariant();
+      if (variant && detailProductId) {
+        for (let i = 0; i < detailQuantity; i++) addToCart(detailProductId, variant.id);
+        $("#product-detail-modal").close();
+        openCart(true);
+      }
+    }
     const change = event.target.closest("[data-cart-change]");
     if (change) { const item = state.cart.find(row => row.key === change.dataset.key); if (item) { item.quantity += Number(change.dataset.cartChange); if (item.quantity <= 0) state.cart = state.cart.filter(row => row !== item); renderCart(); } }
   });
   $("#product-search").addEventListener("input", event => { state.query = event.target.value.trim().toLowerCase(); renderProducts(); });
-  $("#product-grid").addEventListener("change", event => {
-    if (!event.target.matches("[data-variant-select]")) return;
-    const card = event.target.closest(".product-card");
-    const option = event.target.selectedOptions[0];
-    card.querySelector("[data-price-label]").textContent = money(option.dataset.price);
-    card.querySelector("[data-add-product]").dataset.variant = option.value;
-  });
+  $("#detail-variant-select").addEventListener("change", updateProductDetail);
+  $("#product-detail-modal").addEventListener("click", event => { if (event.target === $("#product-detail-modal")) $("#product-detail-modal").close(); });
   $("#open-cart").addEventListener("click", () => openCart(true));
   $("#close-cart").addEventListener("click", () => openCart(false));
   $("#cart-backdrop").addEventListener("click", () => openCart(false));
