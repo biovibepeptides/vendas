@@ -23,8 +23,11 @@
     const names = state.products.filter(p => p.active !== false).map(p => p.name).filter(Boolean);
     const items = names.length ? names : ["PEPTÍDEOS PARA PESQUISA", "CATÁLOGO BIOVIBE", "APRESENTAÇÕES DISPONÍVEIS"];
     const sequence = [...items, ...items];
-    track.innerHTML = sequence.map((name, index) => '<span>' + escapeHtml(name.toUpperCase()) + '</span><i aria-hidden="true">✦</i>').join("");
+    const markup = sequence.map(name => '<span>' + escapeHtml(name.toUpperCase()) + '</span><i aria-hidden="true">✦</i>').join("");
+    track.innerHTML = markup;
     track.setAttribute("aria-label", "Produtos do catálogo: " + items.join(", "));
+    const vialTrack = $("#hero-vial-products");
+    if (vialTrack) vialTrack.innerHTML = markup;
   }
   function renderProducts() {
     const products = filteredProducts();
