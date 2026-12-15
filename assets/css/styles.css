@@ -455,3 +455,42 @@ body{background:var(--paper);color:var(--ink)}
 @media(max-width:700px){
   .hero-vial-label .hero-vial-product-window{height:25px;min-height:25px}
 }
+
+
+/* FIX DEFINITIVO: desliga a animação ticker antiga somente dentro do vial.
+   O ticker horizontal da faixa superior continua funcionando normalmente. */
+#hero-vial-products,
+#hero-vial-products.hero-vial-product-track{
+  animation:none!important;
+  -webkit-animation:none!important;
+  transform:none!important;
+  translate:none!important;
+  left:0!important;
+  right:0!important;
+  margin-left:0!important;
+  margin-right:0!important;
+  width:100%!important;
+  max-width:100%!important;
+  justify-content:center!important;
+}
+#hero-vial-products .hero-vial-product-name{
+  position:absolute!important;
+  left:0!important;
+  right:0!important;
+  top:0!important;
+  bottom:0!important;
+  width:100%!important;
+  max-width:100%!important;
+  margin:0!important;
+  padding:0!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  text-align:center!important;
+  white-space:normal!important;
+  animation:none!important;
+  -webkit-animation:none!important;
+  transform:none!important;
+  translate:none!important;
+  transition:none!important;
+}
