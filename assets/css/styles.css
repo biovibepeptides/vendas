@@ -157,3 +157,58 @@ body{background:var(--paper);color:var(--ink)}
 
 /* Mantém as cores originais da logo no rótulo do vial (sobrepõe o filtro legado). */
 .hero-vial-label img.hero-vial-logo{filter:none!important;}
+
+
+/* Catálogo: cards compactos com detalhes em modal */
+.product-card{padding:0;cursor:pointer}
+.product-card-open{display:flex;width:100%;height:100%;flex-direction:column;padding:0;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer}
+.product-card-open:focus-visible{outline:3px solid #60a5fa;outline-offset:3px}
+.product-card .product-info{width:100%;flex:1}
+.product-card-cta{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid #e6edf6;color:#1d5db5;font-size:11px;font-weight:800}
+.product-card-cta b{font-size:17px}
+.product-card-price{margin-top:7px;color:#64748b;font-size:10px}
+.product-card .product-description{min-height:0;max-height:3.2em;overflow:hidden}
+.product-vial-label{color:#17243b!important}
+.product-vial-label img{filter:none!important;max-width:82%;object-fit:contain}
+.product-vial-label strong{color:#17243b!important;font-size:9px!important;line-height:1.12!important;overflow-wrap:anywhere;word-break:normal}
+.product-vial-label small{color:#17243b!important}
+.product-detail-modal{width:min(850px,calc(100% - 32px));max-width:850px;padding:0;border:0;border-radius:18px;background:#fff;color:#10264a;box-shadow:0 28px 90px #061a3b55;overflow:visible}
+.product-detail-modal::backdrop{background:rgba(4,17,39,.68);backdrop-filter:blur(4px)}
+.product-detail-shell{position:relative;display:grid;grid-template-columns:.9fr 1.1fr;min-height:490px}
+.product-detail-close{position:absolute;z-index:3;right:16px;top:14px;width:38px;height:38px;border:0;border-radius:50%;background:#eaf2ff;color:#15366d;font-size:27px;line-height:1;cursor:pointer}
+.product-detail-visual{display:grid;place-items:center;min-height:490px;padding:35px;background:radial-gradient(circle at 50% 42%,#fff 0,#edf4ff 57%,#e0ebfa 100%);border-radius:18px 0 0 18px}
+.product-detail-vial{position:relative;width:230px;height:365px;filter:drop-shadow(0 20px 18px rgba(16,38,74,.22))}
+.product-detail-vial-photo{width:100%;height:100%;object-fit:contain}
+.product-detail-vial-label{position:absolute;z-index:2;left:15%;top:39%;width:70%;height:31%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;color:#17243b;pointer-events:none}
+.product-detail-vial-label img{width:76%;height:52px;object-fit:contain;filter:none!important}
+.product-detail-vial-label strong{max-width:100%;font:800 15px/1.1 Manrope,sans-serif;text-transform:uppercase;overflow-wrap:anywhere;color:#17243b}
+.product-detail-vial-label small{position:absolute;top:calc(100% + 15px);font:800 7px/1.2 "DM Sans",sans-serif;letter-spacing:.8px;color:#17243b}
+.product-detail-content{display:flex;flex-direction:column;justify-content:center;padding:58px 42px 38px}
+.product-detail-content h2{margin:12px 0;font:800 clamp(27px,4vw,38px)/1.1 Manrope,sans-serif;letter-spacing:-.04em;color:#10264a}
+.product-detail-description{margin:0 0 25px;color:#64748b;font-size:13px;line-height:1.8;white-space:pre-line}
+.product-detail-field{display:grid;gap:8px;color:#526985;font-size:11px;font-weight:800}
+.product-detail-field select{width:100%;min-height:47px;padding:0 13px;border:1px solid #d8e3f1;border-radius:7px;background:#fff;color:#18345f;font:600 12px Manrope,sans-serif}
+.product-detail-purchase{display:flex;justify-content:space-between;align-items:center;gap:15px;margin:24px 0}
+.product-detail-purchase>div:first-child{display:grid;gap:5px}
+.product-detail-purchase small{color:#7a8ba3;font-size:9px;font-weight:800;letter-spacing:.12em}
+.product-detail-purchase strong{font:800 25px Manrope,sans-serif;color:#10264a}
+.product-detail-quantity{display:flex;align-items:center;gap:13px}
+.product-detail-quantity button{width:32px;height:32px;border:1px solid #d8e3f1;border-radius:6px;background:#f6f9fd;color:#1746a2;font-size:19px;cursor:pointer}
+.product-detail-quantity button:disabled{opacity:.35;cursor:not-allowed}
+.product-detail-quantity span{min-width:12px;text-align:center;font-weight:800}
+.product-detail-add{width:100%;min-height:52px;border-radius:7px;font-size:13px}
+.product-detail-add:disabled{opacity:.45;cursor:not-allowed}
+.product-detail-note{margin:15px 0 0;color:#8795a8;font-size:9px;line-height:1.6}
+@media(max-width:700px){
+  .product-detail-modal{width:calc(100% - 20px);max-height:calc(100% - 20px);overflow-y:auto;border-radius:14px}
+  .product-detail-shell{grid-template-columns:1fr}
+  .product-detail-visual{min-height:260px;padding:18px;border-radius:14px 14px 0 0}
+  .product-detail-vial{width:145px;height:235px}
+  .product-detail-vial-label img{height:34px}
+  .product-detail-vial-label strong{font-size:10px}
+  .product-detail-vial-label small{top:calc(100% + 10px);font-size:6px}
+  .product-detail-content{padding:25px 22px 24px}
+  .product-detail-content h2{font-size:28px;padding-right:25px}
+  .product-detail-description{font-size:12px;margin-bottom:18px}
+  .product-detail-purchase{margin:18px 0}
+}
