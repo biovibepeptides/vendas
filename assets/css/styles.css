@@ -398,3 +398,7 @@ body{background:var(--paper);color:var(--ink)}
 .hero-vial-label .hero-vial-product-name.is-changing{opacity:0;transform:translateY(5px);}
 @media(max-width:900px){.hero-vial-label .hero-vial-product-window{height:29px;min-height:29px;margin-top:10px}.hero-vial-label .hero-vial-product-name{font-size:20px}}
 @media(max-width:700px){.hero-vial-label .hero-vial-product-window{height:25px;min-height:25px;margin-top:7px}.hero-vial-label .hero-vial-product-name{font-size:17px}}
+
+
+/* Troca direta dos nomes no vial, sem animação ou deslocamento. */
+.hero-vial-label .hero-vial-product-name,.hero-vial-label .hero-vial-product-name.is-changing{opacity:1;transform:none;transition:none;}
