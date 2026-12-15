@@ -30,6 +30,9 @@
     const vialTrack = $("#hero-vial-products");
     if (!vialTrack) return;
     if (heroVialNameTimer) clearInterval(heroVialNameTimer);
+    /* O nome do vial é estático na posição; somente o conteúdo textual é substituído. */
+    vialTrack.style.animation = "none";
+    vialTrack.style.transform = "none";
     let current = 0;
     vialTrack.innerHTML = '<span class="hero-vial-product-name">' + escapeHtml(items[0].toUpperCase()) + '</span>';
     vialTrack.setAttribute("aria-label", "Peptídeo em destaque: " + items[0]);
