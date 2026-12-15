@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Administração | Biovive Peptides</title>
 <link rel="stylesheet" href="assets/css/styles.css?v=4">
-<link rel="stylesheet" href="assets/css/admin.css?v=5">
+<link rel="stylesheet" href="assets/css/admin.css?v=6">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script defer src="assets/js/config.js?v=1"></script>
 <script defer src="assets/js/phone-mask.js?v=1"></script>
-<script defer src="assets/js/admin.js?v=2"></script>
+<script defer src="assets/js/admin.js?v=3"></script>
 </head>
 <body class="admin-page">
 <div class="admin-topline"><span>BIOVIVE PEPTIDES</span><span>AMBIENTE DE GESTÃO • ACESSO RESTRITO</span></div>
@@ -55,25 +55,25 @@
 </main>
 <dialog id="product-modal" class="admin-modal">
 <form id="product-form" class="admin-modal-card">
-<div class="admin-modal-heading"><div><span class="eyebrow">NOVO ITEM</span><h2>Adicionar produto</h2><p>Cadastre primeiro as informações principais do produto.</p></div><button type="button" class="admin-modal-close" data-close-modal aria-label="Fechar">×</button></div>
+<div class="admin-modal-heading"><div><span class="eyebrow" id="product-modal-eyebrow">NOVO ITEM</span><h2 id="product-modal-title">Adicionar produto</h2><p id="product-modal-description">Cadastre primeiro as informações principais do produto.</p></div><button type="button" class="admin-modal-close" data-close-modal aria-label="Fechar">×</button></div>
 <div class="admin-modal-fields">
 <label class="customer-field">Nome do produto<input name="name" required maxlength="120" placeholder="Ex.: Nome do produto"></label>
 <label class="customer-field">Categoria<input name="category" value="Peptídeos" required></label>
 <label class="customer-field">Descrição<textarea name="description" rows="4" placeholder="Informações do produto"></textarea></label>
 </div>
-<div class="admin-modal-actions"><span id="product-message" role="status" aria-live="polite"></span><button type="button" class="button button-quiet" data-close-modal>Cancelar</button><button class="button button-primary">Salvar produto <span aria-hidden="true">→</span></button></div>
+<div class="admin-modal-actions"><span id="product-message" role="status" aria-live="polite"></span><button type="button" class="button button-quiet" data-close-modal>Cancelar</button><button class="button button-primary" id="product-submit">Salvar produto <span aria-hidden="true">→</span></button></div>
 </form>
 </dialog>
 <dialog id="variant-modal" class="admin-modal">
 <form id="variant-form" class="admin-modal-card">
-<div class="admin-modal-heading"><div><span class="eyebrow">NOVA APRESENTAÇÃO</span><h2>Adicionar variação</h2><p id="variant-product-name">Produto selecionado</p></div><button type="button" class="admin-modal-close" data-close-modal aria-label="Fechar">×</button></div>
+<div class="admin-modal-heading"><div><span class="eyebrow" id="variant-modal-eyebrow">NOVA APRESENTAÇÃO</span><h2 id="variant-modal-title">Adicionar variação</h2><p id="variant-product-name">Produto selecionado</p></div><button type="button" class="admin-modal-close" data-close-modal aria-label="Fechar">×</button></div>
 <div class="admin-modal-fields">
 <label class="customer-field">Nome da variação<input name="name" required placeholder="Ex.: 10 mg"></label>
 <div class="admin-modal-field-row"><label class="customer-field">Quantidade<input name="quantity_value" type="number" min="0" step="0.001" placeholder="Ex.: 10"></label><label class="customer-field">Unidade<select name="quantity_unit"><option value="">Não informado</option><option value="MCG">MCG</option><option value="MG">MG</option><option value="ML">ML</option><option value="UI">UI</option></select></label></div>
-<div class="admin-modal-field-row"><label class="customer-field">Preço (R$)<input name="price" type="number" min="0" step="0.01" required placeholder="0,00"></label><label class="customer-field">Estoque inicial<input name="stock_quantity" type="number" min="0" step="1" value="0"></label></div>
+<div class="admin-modal-field-row"><label class="customer-field">Preço (R$)<input name="price" type="number" min="0" step="0.01" required placeholder="0,00"></label><label class="customer-field">Quantidade total atual<input name="stock_quantity" type="number" min="0" step="1" value="0"></label></div>
 <label class="customer-field">SKU (opcional)<input name="sku" maxlength="80" placeholder="Código interno"></label>
 </div>
-<div class="admin-modal-actions"><span id="variant-message" role="status" aria-live="polite"></span><button type="button" class="button button-quiet" data-close-modal>Cancelar</button><button class="button button-primary">Salvar variação <span aria-hidden="true">→</span></button></div>
+<div class="admin-modal-actions"><span id="variant-message" role="status" aria-live="polite"></span><button type="button" class="button button-quiet" data-close-modal>Cancelar</button><button class="button button-primary" id="variant-submit">Salvar variação <span aria-hidden="true">→</span></button></div>
 </form>
 </dialog>
 <footer class="site-footer admin-footer"><a class="footer-brand" href="./"><img src="assets/images/biovibe-logo.png" alt="Biovibe"></a><small>Biovive Peptides • Administração segura</small></footer>
