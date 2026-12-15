@@ -10,11 +10,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=6">
+  <link rel="stylesheet" href="assets/css/styles.css?v=7">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="assets/js/config.js?v=1"></script>
   <script defer src="assets/js/phone-mask.js?v=1"></script>
-  <script defer src="assets/js/app.js?v=2"></script>
+  <script defer src="assets/js/app.js?v=3"></script>
 </head>
 <body>
   <div class="announcement">BIOVIBE RESEARCH • Catálogo especializado em materiais peptídicos</div>
@@ -54,6 +54,36 @@
   </main>
 
   <footer class="site-footer"><a class="footer-brand" href="./"><img src="assets/images/biovibe-logo.png" alt="Biovibe"></a><p>Biovibe Research • Materiais destinados à pesquisa</p><small>Produtos destinados exclusivamente à pesquisa. Não destinados ao uso humano ou veterinário.</small></footer>
+
+  <dialog class="product-detail-modal" id="product-detail-modal" aria-labelledby="detail-product-name">
+    <div class="product-detail-shell">
+      <button class="product-detail-close" type="button" data-close-product-detail aria-label="Fechar detalhes">×</button>
+      <div class="product-detail-visual">
+        <div class="product-detail-vial">
+          <img class="product-detail-vial-photo" src="assets/images/vial-base-biolife.png" alt="Frasco do produto">
+          <div class="product-detail-vial-label">
+            <img src="assets/images/biovibe-logo.png" alt="Biovibe">
+            <strong id="detail-vial-name"></strong>
+            <small>FOR RESEARCH USE</small>
+          </div>
+        </div>
+      </div>
+      <div class="product-detail-content">
+        <span class="eyebrow" id="detail-product-category">BIOVIBE RESEARCH</span>
+        <h2 id="detail-product-name"></h2>
+        <p class="product-detail-description" id="detail-product-description"></p>
+        <label class="product-detail-field">Apresentação
+          <select id="detail-variant-select"></select>
+        </label>
+        <div class="product-detail-purchase">
+          <div><small>VALOR UNITÁRIO</small><strong id="detail-product-price"></strong></div>
+          <div class="product-detail-quantity"><button type="button" id="detail-qty-minus" aria-label="Diminuir quantidade">−</button><span id="detail-qty">1</span><button type="button" id="detail-qty-plus" aria-label="Aumentar quantidade">+</button></div>
+        </div>
+        <button class="button button-primary product-detail-add" type="button" id="detail-add-cart">Adicionar ao carrinho</button>
+        <p class="product-detail-note">Material destinado exclusivamente à pesquisa. Não destinado ao uso humano ou veterinário.</p>
+      </div>
+    </div>
+  </dialog>
 
   <div class="drawer-backdrop" id="cart-backdrop" hidden></div>
   <aside class="cart-drawer" id="cart-drawer" aria-label="Carrinho de compras" aria-hidden="true">
