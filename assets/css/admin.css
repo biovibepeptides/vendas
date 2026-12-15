@@ -215,3 +215,11 @@
 @media(max-width:700px){.admin-product-picker{align-items:stretch;flex-direction:column}.admin-product-picker select{width:100%}}
 
 .admin-product-edit{margin-right:0!important}.admin-variant-actions{flex-wrap:wrap}.admin-variant-actions .button{white-space:nowrap}
+
+/* Ações de edição com destaque e sem depender dos estilos globais */
+.admin-product-edit,.admin-variant-edit{display:inline-flex!important;align-items:center;justify-content:center;min-height:36px!important;padding:0 13px!important;border:1px solid #075fc8!important;border-radius:7px!important;background:#0875e8!important;color:#fff!important;font-size:10px!important;font-weight:800!important;white-space:nowrap!important;visibility:visible!important;opacity:1!important;position:relative;z-index:1}
+.admin-product-edit:hover,.admin-variant-edit:hover{background:#0751b8!important}
+.admin-product{flex-wrap:wrap}
+.admin-product-select{flex:1 1 220px}
+.admin-product-edit{flex:0 0 auto}
+@media(max-width:700px){.admin-product{gap:8px;padding:10px}.admin-product-select{flex-basis:100%;padding:7px 4px}.admin-product-edit,.admin-product-toggle{flex:1 1 auto;margin:0!important}.admin-variant-actions .admin-variant-edit{flex:1 1 100%}}
