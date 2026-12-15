@@ -14,10 +14,12 @@ $("#checkout-form").addEventListener("submit",async event=>{event.preventDefault
 const cepInput=$('[data-cep-mask]');
 const cepButton=$('#lookup-cep');
 const cepFeedback=$('#cep-feedback');
+let lastCepLookup='';
 const setCepFeedback=(text,type='')=>{if(!cepFeedback)return;cepFeedback.textContent=text;cepFeedback.className='cep-feedback'+(type?' '+type:'');};
 async function lookupCep(){
   const digits=String(cepInput?.value||'').replace(/\D/g,'');
   if(digits.length!==8){setCepFeedback('Digite um CEP válido com 8 números.','error');cepInput?.focus();return;}
+  if(cepButton?.disabled||digits===lastCepLookup)return;
   cepButton.disabled=true;
   cepButton.textContent='Buscando…';
   setCepFeedback('Consultando endereço…');
@@ -26,6 +28,7 @@ async function lookupCep(){
     if(!response.ok)throw new Error('Não foi possível consultar o CEP agora.');
     const data=await response.json();
     if(data.erro)throw new Error('CEP não encontrado. Confira os números digitados.');
+    lastCepLookup=digits;
     const fields={street:data.logradouro,district:data.bairro,city:data.localidade,state:data.uf};
     Object.entries(fields).forEach(([name,value])=>{
       const input=$('[name="'+name+'"]');
@@ -49,7 +52,7 @@ if(cepInput){
     const delta=cepInput.value.length-before.length;
     try{cepInput.setSelectionRange(start+delta,start+delta);}catch(_){}
     if(cepInput.value.replace(/\D/g,'').length===8)lookupCep();
-    else setCepFeedback('Digite o CEP para preencher o endereço automaticamente.');
+    else {lastCepLookup='';setCepFeedback('Digite o CEP para preencher o endereço automaticamente.');}
   });
   cepInput.addEventListener('blur',()=>{if(cepInput.value.replace(/\D/g,'').length===8&&!cepInput.dataset.cepLookedUp)lookupCep();});
   if(cepInput.value)cepInput.value=formatCep(cepInput.value);
