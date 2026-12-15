@@ -10,18 +10,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=7">
+  <link rel="stylesheet" href="assets/css/styles.css?v=8">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="assets/js/config.js?v=1"></script>
   <script defer src="assets/js/phone-mask.js?v=1"></script>
-  <script defer src="assets/js/app.js?v=3"></script>
+  <script defer src="assets/js/app.js?v=4"></script>
 </head>
 <body>
   <div class="announcement">BIOVIBE RESEARCH • Catálogo especializado em materiais peptídicos</div>
   <header class="site-header">
     <a class="brand" href="./" aria-label="Biovibe início"><img src="assets/images/biovibe-logo.png" alt="Biovibe"></a>
     <nav class="main-nav" aria-label="Navegação principal">
-      <a href="#catalogo">Produtos</a><a href="#sobre">Sobre a Biovibe</a>
+      <a href="#catalogo">Produtos</a><a href="#como-comprar">Como comprar</a><a href="#faq">Dúvidas frequentes</a><a href="#sobre">Sobre</a>
     </nav>
     <div class="header-actions">
       <a class="account-link" href="cliente.html">Minha conta</a>
@@ -29,14 +29,15 @@
     </div>
   </header>
 
+  <div class="product-ticker" aria-label="Produtos do catálogo"><div class="product-ticker-track" id="product-ticker-track"><span>PEPTÍDEOS PARA PESQUISA</span><i>✦</i><span>CATÁLOGO BIOVIBE</span><i>✦</i><span>APRESENTAÇÕES DISPONÍVEIS</span><i>✦</i><span>PEPTÍDEOS PARA PESQUISA</span><i>✦</i><span>CATÁLOGO BIOVIBE</span><i>✦</i></div></div>
   <main>
     <section class="hero">
       <div class="hero-copy">
         <span class="eyebrow">BIOVIBE RESEARCH • CATÁLOGO TÉCNICO</span>
         <h1>Ciência em foco. <em>Pesquisa em evolução.</em></h1>
         <p>Explore nosso catálogo de materiais peptídicos destinados exclusivamente à pesquisa. Consulte apresentações, organize seu pedido e receba atendimento especializado.</p>
-        <div class="hero-actions"><a class="button button-primary" href="#catalogo">Explorar produtos</a><a class="button button-quiet" href="cliente.html">Acompanhar pedido</a></div>
-        <div class="hero-notes"><span>Apresentações por unidade</span><span>Pedidos acompanhados na sua conta</span></div>
+        <div class="hero-actions"><a class="button button-primary" href="#catalogo">Explorar catálogo <span>→</span></a><a class="button button-quiet" href="cliente.html">Minha conta</a><a class="button button-whatsapp" href="https://wa.me/558191403364?text=Ol%C3%A1%21%20Tenho%20uma%20d%C3%Bavida%20sobre%20a%20loja%20Biovibe." target="_blank" rel="noopener noreferrer">Falar com a Biovibe <span>↗</span></a></div>
+        <div class="hero-proof"><span class="proof-mark">✦</span><div><strong>Uma experiência de compra simples e organizada</strong><small>Consulte apresentações, monte seu carrinho e acompanhe seu pedido.</small></div></div>
       </div>
       <div class="hero-art" aria-label="Frasco Biovibe com rótulo personalizável"><div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div><div class="hero-real-vial"><img class="hero-vial-photo" src="assets/images/vial-base-biolife.png" alt="Frasco Biovibe"><div class="hero-vial-label"><img class="hero-vial-logo" src="assets/images/biovibe-logo.png" alt="Biovibe"><b id="hero-vial-name">BIOVIBE PEPTIDES</b><strong id="hero-vial-dose">PEPTIDE</strong><small>FOR RESEARCH USE</small></div></div><div class="hero-art-caption">PEPTIDE<br><span>RESEARCH MATERIALS</span></div></div>
     </section>
@@ -50,10 +51,34 @@
       <div id="catalog-empty" class="empty-state" hidden>Nenhum produto encontrado.</div>
     </section>
 
+    <section class="purchase-section" id="como-comprar">
+      <div class="purchase-intro"><span class="eyebrow">SUA COMPRA, PASSO A PASSO</span><h2>Do catálogo ao acompanhamento. <em>Sem complicação.</em></h2><p>Uma jornada de compra clara, com informações organizadas em cada etapa.</p></div>
+      <div class="purchase-steps">
+        <article><span>01</span><div><h3>Explore o catálogo</h3><p>Conheça os produtos e consulte suas informações.</p></div><b>↗</b></article>
+        <article><span>02</span><div><h3>Escolha a apresentação</h3><p>Selecione a variação e a quantidade desejada.</p></div><b>↗</b></article>
+        <article><span>03</span><div><h3>Revise seu carrinho</h3><p>Confira os itens e informe os dados para entrega.</p></div><b>↗</b></article>
+        <article><span>04</span><div><h3>Acompanhe seu pedido</h3><p>Consulte atualizações e rastreamento na sua conta.</p></div><b>↗</b></article>
+      </div>
+    </section>
+
+    <section class="faq-section" id="faq">
+      <div class="faq-heading"><span class="eyebrow">CENTRAL DE AJUDA</span><h2>Dúvidas <em>frequentes.</em></h2><p>Informações rápidas para ajudar você a navegar pela loja.</p><a class="faq-contact" href="https://wa.me/558191403364?text=Ol%C3%A1%21%20Tenho%20uma%20d%C3%Bavida%20sobre%20a%20Biovibe." target="_blank" rel="noopener noreferrer">Ainda precisa de ajuda? Fale com nossa equipe <b>↗</b></a></div>
+      <div class="faq-list">
+        <details><summary>Como faço para comprar? <span>+</span></summary><p>Escolha os produtos no catálogo, abra os detalhes, selecione a apresentação e a quantidade e adicione ao carrinho. Depois, siga para o checkout para informar seus dados.</p></details>
+        <details><summary>Como são calculados o frete e o prazo? <span>+</span></summary><p>Após o envio do pedido, nossa equipe verifica as informações de entrega e atualiza a cotação do frete e as orientações para continuidade do pedido.</p></details>
+        <details><summary>Como acompanho meu pedido? <span>+</span></summary><p>Acesse “Minha conta” para consultar o status do pedido. Quando houver código e link de rastreamento, eles também ficarão disponíveis nessa área.</p></details>
+        <details><summary>Como posso tirar dúvidas sobre um produto? <span>+</span></summary><p>Consulte a descrição e as apresentações disponíveis na página do produto. Se precisar de informações adicionais, fale com nossa equipe pelo WhatsApp.</p></details>
+        <details><summary>Os produtos são destinados ao uso humano ou veterinário? <span>+</span></summary><p>Não. Os materiais apresentados nesta loja são destinados exclusivamente à pesquisa e não se destinam ao uso humano ou veterinário.</p></details>
+      </div>
+    </section>
+
+    <section class="contact-band" id="contato"><div><span class="eyebrow">ATENDIMENTO BIOVIBE</span><h2>Estamos aqui para <em>ajudar.</em></h2><p>Fale com nossa equipe para dúvidas sobre a loja, pedidos e atendimento.</p></div><a class="button button-primary" href="https://wa.me/558191403364?text=Ol%C3%A1%21%20Gostaria%20de%20falar%20com%20a%20equipe%20Biovibe." target="_blank" rel="noopener noreferrer">Conversar pelo WhatsApp <span>↗</span></a></section>
+
     <section class="about-section" id="sobre"><div><span class="eyebrow">BIOVIBE</span><h2>Pesquisa exige informação e rastreabilidade.</h2></div><p>Uma experiência de compra clara e organizada para materiais destinados exclusivamente à pesquisa. Consulte os dados disponibilizados para cada produto, monte seu pedido e acompanhe cada atualização pela sua área do cliente. Atendimento e confirmação do pagamento pelo WhatsApp.</p></section>
   </main>
 
-  <footer class="site-footer"><a class="footer-brand" href="./"><img src="assets/images/biovibe-logo.png" alt="Biovibe"></a><p>Biovibe Research • Materiais destinados à pesquisa</p><small>Produtos destinados exclusivamente à pesquisa. Não destinados ao uso humano ou veterinário.</small></footer>
+  <footer class="site-footer"><div class="footer-main"><a class="footer-brand" href="./"><img src="assets/images/biovibe-logo.png" alt="Biovibe"></a><nav aria-label="Links do rodapé"><a href="#catalogo">Catálogo</a><a href="#como-comprar">Como comprar</a><a href="#faq">Dúvidas frequentes</a><a href="cliente.html">Minha conta</a><a href="https://wa.me/558191403364" target="_blank" rel="noopener noreferrer">WhatsApp</a></nav></div><div class="footer-bottom"><p>Biovibe Research • Materiais destinados à pesquisa</p><small>Produtos destinados exclusivamente à pesquisa. Não destinados ao uso humano ou veterinário.</small></div></footer>
+  <a class="whatsapp-float" href="https://wa.me/558191403364?text=Ol%C3%A1%21%20Gostaria%20de%20falar%20com%20a%20Biovibe." target="_blank" rel="noopener noreferrer" aria-label="Falar com a Biovibe pelo WhatsApp"><span>◉</span><b>Fale conosco</b></a>
 
   <dialog class="product-detail-modal" id="product-detail-modal" aria-labelledby="detail-product-name">
     <div class="product-detail-shell">
