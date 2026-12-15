@@ -17,6 +17,15 @@
     $("#category-filters").innerHTML = ['<button class="filter-chip active" data-category="all">Todos</button>', ...categories.map(category => '<button class="filter-chip" data-category="' + escapeHtml(category) + '">' + escapeHtml(category) + '</button>')].join("");
     $("#category-filters").querySelectorAll("button").forEach(button => button.classList.toggle("active", button.dataset.category === state.category));
   }
+  function renderProductTicker() {
+    const track = $("#product-ticker-track");
+    if (!track) return;
+    const names = state.products.filter(p => p.active !== false).map(p => p.name).filter(Boolean);
+    const items = names.length ? names : ["PEPTÍDEOS PARA PESQUISA", "CATÁLOGO BIOVIBE", "APRESENTAÇÕES DISPONÍVEIS"];
+    const sequence = [...items, ...items];
+    track.innerHTML = sequence.map((name, index) => '<span>' + escapeHtml(name.toUpperCase()) + '</span><i aria-hidden="true">✦</i>').join("");
+    track.setAttribute("aria-label", "Produtos do catálogo: " + items.join(", "));
+  }
   function renderProducts() {
     const products = filteredProducts();
     $("#catalog-count").textContent = products.length + (products.length === 1 ? " produto" : " produtos");
@@ -84,7 +93,7 @@
     if (!supabase) { $("#product-grid").innerHTML = '<div class="catalog-loading">Não foi possível iniciar a conexão com o catálogo.</div>'; return; }
     const { data, error } = await supabase.from("products").select("id,name,category,description,short_description,active,product_variants(id,name,quantity_value,quantity_unit,price,active)").eq("active", true).order("name");
     if (error) { console.error("Erro ao carregar catálogo:", error); $("#product-grid").innerHTML = '<div class="catalog-loading">O catálogo está sendo configurado. Tente novamente em instantes.</div>'; return; }
-    state.products = data || []; renderFilters(); renderProducts();
+    state.products = data || []; renderProductTicker(); renderFilters(); renderProducts();
   }
   document.addEventListener("click", event => {
     const filter = event.target.closest("[data-category]");
