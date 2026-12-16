@@ -65,3 +65,18 @@
 .cep-feedback.success{color:#26764c}
 .cep-feedback.error{color:#b54747}
 @media(max-width:420px){.cep-control{flex-wrap:wrap}.cep-lookup{min-height:40px}}
+
+/* Confirmação do pedido */
+.checkout-confirmation{max-width:720px;margin:35px auto 70px;padding:52px 42px;text-align:center;border:1px solid #dce8f8;border-radius:18px;background:radial-gradient(circle at 50% 0,rgba(69,153,241,.12),transparent 42%),#fff;box-shadow:0 18px 50px rgba(16,38,74,.07)}
+.checkout-confirmation[hidden]{display:none}
+.confirmation-icon{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 22px;border-radius:50%;background:#eaf8f0;border:1px solid #ccebd9;color:#187044;font-size:29px;font-weight:800}
+.checkout-confirmation>.eyebrow{color:#168052}
+.checkout-confirmation h2{margin:13px 0 12px;color:#10264a;font:800 clamp(27px,4vw,36px)/1.15 Manrope,Inter,sans-serif;letter-spacing:-1px}
+.checkout-confirmation>p:not(.confirmation-note){max-width:540px;margin:0 auto;color:#687e9b;font-size:13px;line-height:1.8}
+.checkout-confirmation>p strong{color:#153d78}
+.confirmation-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:28px 0 18px}
+.confirmation-actions .button{min-height:49px;padding:0 21px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font-size:11px;font-weight:800}
+.confirmation-actions .button-primary{background:linear-gradient(110deg,#0875e8,#0751b8);color:#fff;box-shadow:0 8px 18px rgba(8,117,232,.18)}
+.confirmation-secondary{border:1px solid #dce6f3;background:#fff;color:#426184}
+.confirmation-note{margin:0;color:#91a0b4;font-size:10px;line-height:1.6}
+@media(max-width:560px){.checkout-confirmation{margin:20px 0 45px;padding:38px 21px}.confirmation-actions{flex-direction:column}.confirmation-actions .button{width:100%}}
