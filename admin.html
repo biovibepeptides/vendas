@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Administração | Biovive Peptides</title>
 <link rel="stylesheet" href="assets/css/styles.css?v=4">
-<link rel="stylesheet" href="assets/css/admin.css?v=9">
+<link rel="stylesheet" href="assets/css/admin.css?v=10">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script defer src="assets/js/config.js?v=1"></script>
 <script defer src="assets/js/phone-mask.js?v=1"></script>
-<script defer src="assets/js/admin.js?v=7"></script>
+<script defer src="assets/js/admin.js?v=8"></script>
 </head>
 <body class="admin-page">
 <div class="admin-topline"><span>BIOVIVE PEPTIDES</span><span>AMBIENTE DE GESTÃO • ACESSO RESTRITO</span></div>
@@ -45,10 +45,7 @@
 <div class="admin-products-heading"><h3>Produtos cadastrados</h3><span>Selecione um produto para gerenciar suas variações</span></div>
 <div class="admin-product-filters"><label class="admin-product-search">Buscar produto<input id="admin-product-search" type="search" placeholder="Digite o nome ou categoria..." autocomplete="off"></label><label class="admin-product-status">Status<select id="admin-product-status"><option value="all">Todos os produtos</option><option value="active">Ativos</option><option value="inactive">Inativos</option></select></label><span id="admin-product-result-count" class="admin-product-result-count" aria-live="polite"></span></div>
 <div id="admin-products" class="admin-products" aria-live="polite"><div class="admin-empty">Carregando produtos...</div></div>
-<section class="admin-variants-panel">
-<div class="admin-variants-heading"><div><span class="eyebrow">APRESENTAÇÕES E PREÇOS</span><h3>Variações do produto</h3><p id="selected-product-hint">Selecione um produto para visualizar as variações.</p><label class="admin-product-picker">Produto selecionado<select id="variant-product-select" aria-label="Selecionar produto"><option value="">Selecione um produto</option></select></label></div><button type="button" class="button button-primary" id="open-variant-modal" disabled>＋ Adicionar variação</button></div>
-<div id="admin-variants" class="admin-variants" aria-live="polite"><div class="admin-empty">Selecione um produto acima.</div></div>
-</section>
+
 </section>
 </div>
 </div>
@@ -65,6 +62,13 @@
 </div>
 <div class="admin-modal-actions"><span id="product-message" role="status" aria-live="polite"></span><button type="button" class="button button-quiet" data-close-modal>Cancelar</button><button class="button button-primary" id="product-submit">Salvar produto <span aria-hidden="true">→</span></button></div>
 </form>
+</dialog>
+<dialog id="product-variants-modal" class="admin-modal admin-variants-modal">
+<div class="admin-modal-card">
+<div class="admin-modal-heading"><div><span class="eyebrow">GESTÃO DO CATÁLOGO</span><h2 id="product-variants-title">Apresentações do produto</h2><p id="selected-product-hint">Selecione um produto para visualizar as apresentações.</p></div><button type="button" class="admin-modal-close" data-close-modal aria-label="Fechar">×</button></div>
+<div class="admin-variants-toolbar"><label class="admin-product-picker">Produto selecionado<select id="variant-product-select" aria-label="Selecionar produto"><option value="">Selecione um produto</option></select></label><button type="button" class="button button-primary" id="open-variant-modal" disabled>＋ Adicionar apresentação</button></div>
+<div id="admin-variants" class="admin-variants" aria-live="polite"><div class="admin-empty">Selecione um produto na lista.</div></div>
+</div>
 </dialog>
 <dialog id="variant-modal" class="admin-modal">
 <form id="variant-form" class="admin-modal-card">
