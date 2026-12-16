@@ -494,3 +494,11 @@ body{background:var(--paper);color:var(--ink)}
   translate:none!important;
   transition:none!important;
 }
+
+
+/* Disponibilidade de estoque no catálogo e no detalhe do produto */
+.product-visual{position:relative}
+.product-stock-badge{position:absolute;top:13px;left:13px;z-index:3;display:inline-flex;align-items:center;padding:7px 10px;border:1px solid #f1d7ad;border-radius:30px;background:#fff7e9;color:#9a5a08;font-size:9px;font-weight:900;letter-spacing:.08em}
+.product-stock-alert{width:100%;min-height:52px;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:12px;border:1px solid #c9d9ed;border-radius:7px;background:#f1f6fc;color:#174e91;font-size:13px;font-weight:800;cursor:pointer}
+.product-stock-alert:hover{background:#e6f0fc;border-color:#9dbde4}
+.product-stock-alert[hidden]{display:none!important}
