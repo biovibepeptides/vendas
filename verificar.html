@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#061a3b">
+  <meta name="description" content="Página demonstrativa de verificação de produto Biovibe.">
+  <title>Verificação do produto | Biovibe</title>
+  <link rel="icon" href="assets/images/biovibe-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--navy:#061a3b;--blue:#0875e8;--ink:#152b4d;--muted:#71809a;--line:#e2eaf4;--paper:#f4f7fc;--green:#13845c}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",Arial,sans-serif;min-height:100vh}
+    .top{height:8px;background:linear-gradient(90deg,#0875e8,#57b8ff,#0875e8)}
+    header{height:82px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center;padding:0 22px}
+    header img{width:148px;max-height:54px;object-fit:contain}
+    main{width:min(100% - 32px,760px);margin:54px auto 70px}
+    .eyebrow{text-align:center;color:#3476c8;font-size:10px;font-weight:800;letter-spacing:.2em}
+    h1{font:500 clamp(32px,5vw,46px)/1.12 Georgia,serif;text-align:center;margin:13px 0 12px;color:var(--navy);letter-spacing:-.035em}
+    .intro{text-align:center;color:var(--muted);font-size:14px;line-height:1.7;max-width:530px;margin:0 auto 30px}
+    .verify-card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(16,38,74,.08)}
+    .valid-banner{padding:24px 28px;background:linear-gradient(115deg,#e9f8f1,#f4fbf7);border-bottom:1px solid #d8eee3;display:flex;align-items:center;justify-content:center;gap:14px;text-align:left}
+    .check{width:48px;height:48px;flex:0 0 48px;border-radius:50%;display:grid;place-items:center;background:#d5f1e3;color:#08784e;font-size:25px;font-weight:800;box-shadow:inset 0 0 0 1px #b9e5d0}
+    .valid-banner strong{display:block;color:#08784e;font-size:18px}.valid-banner small{display:block;color:#56816d;margin-top:4px;font-size:12px}
+    .product{padding:34px clamp(22px,6vw,48px) 30px;display:grid;grid-template-columns:190px 1fr;gap:34px;align-items:center}
+    .visual{height:225px;border-radius:12px;background:radial-gradient(circle at 50% 40%,#fff 0,#edf4ff 58%,#e4eefb 100%);display:grid;place-items:center;position:relative;overflow:hidden}
+    .visual:before,.visual:after{content:"";position:absolute;border:1px solid rgba(37,99,235,.12);border-radius:50%;width:185px;height:185px}
+    .visual:after{width:145px;height:145px;border-style:dashed}
+    .vial{width:105px;height:190px;position:relative;z-index:1;filter:drop-shadow(0 14px 12px rgba(19,51,103,.2))}
+    .vial img{width:100%;height:100%;object-fit:contain}
+    .vial-label{position:absolute;top:40%;left:14%;width:72%;height:25%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;color:#fff}
+    .vial-label img{width:68%;height:24px;object-fit:contain;filter:brightness(0) invert(1)}
+    .vial-label b{font-size:9px;letter-spacing:.06em}
+    .vial-label small{font-size:5px;letter-spacing:.1em}
+    .tag{display:inline-flex;padding:6px 9px;border-radius:4px;background:#edf4ff;color:#2865b5;font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+    h2{font:500 30px Georgia,serif;margin:12px 0 7px;color:var(--navy)}
+    .presentation{color:#63748e;font-size:13px;margin:0 0 23px}
+    .data{display:grid;grid-template-columns:1fr 1fr;gap:17px 20px}
+    .data-item{border-top:1px solid var(--line);padding-top:11px;min-width:0}
+    .data-item span{display:block;color:#8996aa;font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+    .data-item strong{font-size:12px;color:#263e63;overflow-wrap:anywhere}
+    .code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.04em}
+    .details{margin:0 34px;padding:20px 0;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .details div{display:flex;align-items:center;gap:10px;color:#60728d;font-size:11px;line-height:1.5}
+    .shield{width:34px;height:34px;border-radius:9px;background:#edf4ff;display:grid;place-items:center;color:#2865b5;font-size:17px;flex:0 0 34px}
+    .details strong{color:#27466f}
+    .seal{width:76px;height:76px;border:1px dashed #9bb8df;border-radius:50%;display:grid;place-items:center;text-align:center;color:#3671bb;font-size:8px;font-weight:800;letter-spacing:.08em;line-height:1.35;flex:0 0 76px;transform:rotate(-9deg)}
+    .disclaimer{margin:18px 8px 0;text-align:center;color:#8793a6;font-size:10px;line-height:1.6}
+    footer{text-align:center;padding:22px;color:#8793a6;font-size:10px}
+    footer a{color:#4778b7;text-decoration:none}
+    @media(max-width:600px){main{margin:36px auto 48px}.product{grid-template-columns:1fr;gap:24px;padding:24px 20px}.visual{height:205px}.vial{height:175px}.valid-banner{padding:20px 16px}.valid-banner strong{font-size:16px}.details{margin:0 20px}.seal{width:64px;height:64px;flex-basis:64px}.intro{font-size:13px}}
+  </style>
+</head>
+<body>
+  <div class="top"></div>
+  <header><a href="./" aria-label="Biovibe início"><img src="assets/images/biovibe-logo.png" alt="Biovibe"></a></header>
+  <main>
+    <div class="eyebrow">BIOVIBE • AUTENTICIDADE DO PRODUTO</div>
+    <h1>Verificação de produto</h1>
+    <p class="intro">Consulte as informações de identificação e procedência associadas a este produto.</p>
+
+    <section class="verify-card" aria-label="Resultado da verificação">
+      <div class="valid-banner">
+        <div class="check" aria-hidden="true">✓</div>
+        <div><strong>Produto válido</strong><small>Este produto consta como autêntico no registro demonstrativo Biovibe.</small></div>
+      </div>
+
+      <div class="product">
+        <div class="visual" aria-label="Imagem ilustrativa do frasco Biovibe">
+          <div class="vial">
+            <img src="assets/images/vial-base-biolife.png" alt="Frasco Biovibe">
+            <div class="vial-label"><img src="assets/images/biovibe-logo.png" alt=""><b>GHK-CU</b><small>FOR RESEARCH USE</small></div>
+          </div>
+        </div>
+        <div class="product-info">
+          <span class="tag">Material para pesquisa</span>
+          <h2>GHK-CU</h2>
+          <p class="presentation">Apresentação: 100 mg</p>
+          <div class="data">
+            <div class="data-item"><span>Código do produto</span><strong class="code">BV-GHK-100</strong></div>
+            <div class="data-item"><span>Lote</span><strong class="code">GHK26012</strong></div>
+            <div class="data-item"><span>Identificador</span><strong class="code">BV-8F29-41C7</strong></div>
+            <div class="data-item"><span>Status</span><strong style="color:#13845c">Autenticidade confirmada</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="details">
+        <div><span class="shield">✓</span><span><strong>Registro Biovibe</strong><br>Informações apresentadas para conferência do produto.</span></div>
+        <div class="seal">BIOVIBE<br>VERIFIED<br>RESEARCH</div>
+      </div>
+    </section>
+
+    <p class="disclaimer">Esta é uma demonstração visual da futura página de verificação. Os dados e o status exibidos são ilustrativos e ainda não estão conectados a um sistema de validação.</p>
+  </main>
+  <footer>© Biovibe Research · <a href="./">Voltar à loja</a></footer>
+</body>
+</html>
