@@ -69,6 +69,8 @@
     $("#detail-add-cart").hidden = !inStock;
     $("#detail-stock-alert").hidden = !variant || inStock;
     $("#detail-add-cart").disabled = !inStock;
+    $("#detail-qty-minus").disabled = !inStock || detailQuantity <= 1;
+    $("#detail-qty-plus").disabled = !inStock;
     $("#detail-qty").textContent = detailQuantity;
   }
   function openProductDetail(productId) {
