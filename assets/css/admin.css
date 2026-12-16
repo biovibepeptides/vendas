@@ -327,3 +327,46 @@
 .admin-order-modal-actions{grid-column:1/-1;display:flex;justify-content:flex-end;gap:9px;padding-top:5px}
 .admin-order-modal-actions .button{min-height:40px;padding:0 15px;border-radius:7px;font-size:10px}
 @media(max-width:700px){.admin-order-filters{grid-template-columns:1fr;gap:10px;padding:12px}#admin-order-result-count{padding:0 2px 2px}.admin-order-modal-details{grid-template-columns:1fr}.admin-order-modal .admin-modal-card{padding:20px 16px}.admin-order-modal-actions{flex-direction:column-reverse}.admin-order-modal-actions .button{width:100%}}
+
+
+/* Reforço de visibilidade dos controles de atualização do painel */
+#admin-app .admin-panel-heading,
+#admin-app .admin-variants-toolbar,
+#admin-app .admin-heading-actions {
+  min-width: 0;
+}
+#admin-app #refresh-orders,
+#admin-app #refresh-products,
+#admin-app #refresh-variants {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: relative;
+  z-index: 2;
+  flex: 0 0 auto;
+  min-height: 42px;
+  padding: 0 16px;
+  border: 1px solid #cbd9e9;
+  border-radius: 8px;
+  background: #f4f8fe;
+  color: #075fc8;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+#admin-app #refresh-orders:hover,
+#admin-app #refresh-products:hover,
+#admin-app #refresh-variants:hover {
+  background: #e8f2ff;
+  border-color: #8db8eb;
+}
+@media (max-width: 700px) {
+  #admin-app #refresh-orders,
+  #admin-app #refresh-products,
+  #admin-app #refresh-variants {
+    width: 100%;
+    min-height: 44px;
+  }
+}
