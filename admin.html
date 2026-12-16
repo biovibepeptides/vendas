@@ -9,7 +9,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script defer src="assets/js/config.js?v=1"></script>
 <script defer src="assets/js/phone-mask.js?v=1"></script>
-<script defer src="assets/js/admin.js?v=8"></script>
+<script defer src="assets/js/admin.js?v=9"></script>
 </head>
 <body class="admin-page">
 <div class="admin-topline"><span>BIOVIVE PEPTIDES</span><span>AMBIENTE DE GESTÃO • ACESSO RESTRITO</span></div>
@@ -39,9 +39,9 @@
 <div class="admin-workspace">
 <aside class="admin-sidebar"><span class="admin-sidebar-label">GERENCIAMENTO</span><button class="active" data-tab="orders"><span class="admin-tab-icon">▤</span><span><b>Pedidos</b><small>Vendas e entregas</small></span></button><button data-tab="products"><span class="admin-tab-icon">◇</span><span><b>Produtos</b><small>Catálogo e preços</small></span></button><div class="admin-sidebar-foot"><span class="admin-sidebar-pulse"></span> Sistema de gestão</div></aside>
 <div class="admin-content">
-<section id="orders-tab" class="admin-tab-panel"><div class="admin-panel-heading"><div><span class="eyebrow">ACOMPANHAMENTO</span><h2>Pedidos recebidos</h2><p>Atualize frete, pagamento, status e dados de envio.</p></div></div><div id="admin-orders" class="admin-orders"></div></section>
+<section id="orders-tab" class="admin-tab-panel"><div class="admin-panel-heading"><div><span class="eyebrow">ACOMPANHAMENTO</span><h2>Pedidos recebidos</h2><p>Atualize frete, pagamento, status e dados de envio.</p></div><button type="button" class="button button-quiet" id="refresh-orders">↻ Atualizar pedidos</button></div><div id="admin-orders" class="admin-orders"></div></section>
 <section id="products-tab" class="admin-tab-panel" hidden>
-<div class="admin-panel-heading"><div><span class="eyebrow">CATÁLOGO</span><h2>Produtos da loja</h2><p>Cadastre os produtos e depois adicione suas variações e preços.</p></div><button type="button" class="button button-primary" id="open-product-modal">＋ Adicionar produto</button></div>
+<div class="admin-panel-heading"><div><span class="eyebrow">CATÁLOGO</span><h2>Produtos da loja</h2><p>Cadastre os produtos e depois adicione suas variações e preços.</p></div><div class="admin-heading-actions"><button type="button" class="button button-quiet" id="refresh-products">↻ Atualizar produtos</button><button type="button" class="button button-primary" id="open-product-modal">＋ Adicionar produto</button></div></div>
 <div class="admin-products-heading"><h3>Produtos cadastrados</h3><span>Selecione um produto para gerenciar suas variações</span></div>
 <div class="admin-product-filters"><label class="admin-product-search">Buscar produto<input id="admin-product-search" type="search" placeholder="Digite o nome ou categoria..." autocomplete="off"></label><label class="admin-product-status">Status<select id="admin-product-status"><option value="all">Todos os produtos</option><option value="active">Ativos</option><option value="inactive">Inativos</option></select></label><span id="admin-product-result-count" class="admin-product-result-count" aria-live="polite"></span></div>
 <div id="admin-products" class="admin-products" aria-live="polite"><div class="admin-empty">Carregando produtos...</div></div>
@@ -66,7 +66,7 @@
 <dialog id="product-variants-modal" class="admin-modal admin-variants-modal">
 <div class="admin-modal-card">
 <div class="admin-modal-heading"><div><span class="eyebrow">GESTÃO DO CATÁLOGO</span><h2 id="product-variants-title">Apresentações do produto</h2><p id="selected-product-hint">Selecione um produto para visualizar as apresentações.</p></div><button type="button" class="admin-modal-close" data-close-modal aria-label="Fechar">×</button></div>
-<div class="admin-variants-toolbar"><label class="admin-product-picker">Produto selecionado<select id="variant-product-select" aria-label="Selecionar produto"><option value="">Selecione um produto</option></select></label><button type="button" class="button button-primary" id="open-variant-modal" disabled>＋ Adicionar apresentação</button></div>
+<div class="admin-variants-toolbar"><label class="admin-product-picker">Produto selecionado<select id="variant-product-select" aria-label="Selecionar produto"><option value="">Selecione um produto</option></select></label><div class="admin-heading-actions"><button type="button" class="button button-quiet" id="refresh-variants">↻ Atualizar apresentações</button><button type="button" class="button button-primary" id="open-variant-modal" disabled>＋ Adicionar apresentação</button></div></div>
 <div id="admin-variants" class="admin-variants" aria-live="polite"><div class="admin-empty">Selecione um produto na lista.</div></div>
 </div>
 </dialog>
