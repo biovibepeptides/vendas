@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Administração | Biovive Peptides</title>
 <link rel="stylesheet" href="assets/css/styles.css?v=4">
-<link rel="stylesheet" href="assets/css/admin.css?v=10">
+<link rel="stylesheet" href="assets/css/admin.css?v=11">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script defer src="assets/js/config.js?v=1"></script>
 <script defer src="assets/js/phone-mask.js?v=1"></script>
-<script defer src="assets/js/admin.js?v=9"></script>
+<script defer src="assets/js/admin.js?v=10"></script>
 </head>
 <body class="admin-page">
 <div class="admin-topline"><span>BIOVIVE PEPTIDES</span><span>AMBIENTE DE GESTÃO • ACESSO RESTRITO</span></div>
@@ -39,7 +39,11 @@
 <div class="admin-workspace">
 <aside class="admin-sidebar"><span class="admin-sidebar-label">GERENCIAMENTO</span><button class="active" data-tab="orders"><span class="admin-tab-icon">▤</span><span><b>Pedidos</b><small>Vendas e entregas</small></span></button><button data-tab="products"><span class="admin-tab-icon">◇</span><span><b>Produtos</b><small>Catálogo e preços</small></span></button><div class="admin-sidebar-foot"><span class="admin-sidebar-pulse"></span> Sistema de gestão</div></aside>
 <div class="admin-content">
-<section id="orders-tab" class="admin-tab-panel"><div class="admin-panel-heading"><div><span class="eyebrow">ACOMPANHAMENTO</span><h2>Pedidos recebidos</h2><p>Atualize frete, pagamento, status e dados de envio.</p></div><button type="button" class="button button-quiet" id="refresh-orders">↻ Atualizar pedidos</button></div><div id="admin-orders" class="admin-orders"></div></section>
+<section id="orders-tab" class="admin-tab-panel"><div class="admin-panel-heading"><div><span class="eyebrow">ACOMPANHAMENTO</span><h2>Pedidos recebidos</h2><p>Atualize frete, pagamento, status e dados de envio.</p></div><button type="button" class="button button-quiet" id="refresh-orders">↻ Atualizar pedidos</button></div><div class="admin-order-filters">
+<label>Buscar pedido<input id="admin-order-search" type="search" placeholder="Número, cliente, telefone ou cidade..." autocomplete="off"></label>
+<label>Status<select id="admin-order-status"><option value="all">Todos os status</option><option value="pending_freight">Aguardando cálculo do frete</option><option value="freight_quoted">Frete calculado</option><option value="awaiting_payment">Aguardando pagamento</option><option value="payment_review">Pagamento em análise</option><option value="paid">Pagamento confirmado</option><option value="processing">Em preparação</option><option value="shipped">Enviado</option><option value="delivered">Entregue</option><option value="cancelled">Cancelado</option><option value="refunded">Estornado</option></select></label>
+<span id="admin-order-result-count" aria-live="polite"></span>
+</div><div id="admin-orders" class="admin-orders" aria-live="polite"></div></section>
 <section id="products-tab" class="admin-tab-panel" hidden>
 <div class="admin-panel-heading"><div><span class="eyebrow">CATÁLOGO</span><h2>Produtos da loja</h2><p>Cadastre os produtos e depois adicione suas variações e preços.</p></div><div class="admin-heading-actions"><button type="button" class="button button-quiet" id="refresh-products">↻ Atualizar produtos</button><button type="button" class="button button-primary" id="open-product-modal">＋ Adicionar produto</button></div></div>
 <div class="admin-products-heading"><h3>Produtos cadastrados</h3><span>Selecione um produto para gerenciar suas variações</span></div>
@@ -51,6 +55,20 @@
 </div>
 </section>
 </main>
+<dialog id="order-edit-modal" class="admin-modal admin-order-modal">
+<div class="admin-modal-card">
+<div class="admin-modal-heading"><div><span class="eyebrow">GESTÃO DE PEDIDO</span><h2 id="order-modal-title">Pedido</h2><p id="order-modal-summary"></p></div><button type="button" class="admin-modal-close" data-close-order-modal aria-label="Fechar">×</button></div>
+<div id="order-modal-details" class="admin-order-modal-details"></div>
+<form id="order-edit-form" class="admin-order-form" data-order-id="" data-subtotal="">
+<label>Frete (R$)<input name="freight_amount" type="number" min="0" step="0.01"></label>
+<label>Status<select name="status"><option value="pending_freight">Aguardando cálculo do frete</option><option value="freight_quoted">Frete calculado</option><option value="awaiting_payment">Aguardando pagamento</option><option value="payment_review">Pagamento em análise</option><option value="paid">Pagamento confirmado</option><option value="processing">Em preparação</option><option value="shipped">Enviado</option><option value="delivered">Entregue</option><option value="cancelled">Cancelado</option><option value="refunded">Estornado</option></select></label>
+<label>Transportadora<input name="carrier"></label><label>Código de rastreio<input name="tracking_code"></label>
+<label class="wide">Link de rastreamento<input name="tracking_url" type="url"></label>
+<label class="wide">Observação administrativa<input name="admin_notes"></label>
+<div class="admin-order-modal-actions"><button type="button" class="button button-quiet" data-close-order-modal>Fechar</button><button class="button button-primary">Salvar atualização</button></div>
+</form>
+</div>
+</dialog>
 <dialog id="product-modal" class="admin-modal">
 <form id="product-form" class="admin-modal-card">
 <div class="admin-modal-heading"><div><span class="eyebrow" id="product-modal-eyebrow">NOVO ITEM</span><h2 id="product-modal-title">Adicionar produto</h2><p id="product-modal-description">Cadastre primeiro as informações principais do produto.</p></div><button type="button" class="admin-modal-close" data-close-modal aria-label="Fechar">×</button></div>
