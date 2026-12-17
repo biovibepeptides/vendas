@@ -370,3 +370,11 @@
     min-height: 44px;
   }
 }
+
+/* Upload e pré-visualização da imagem do produto */
+.product-image-field{gap:9px!important}
+.product-image-field input[type=file]{height:auto;min-height:43px;padding:9px;background:#fff}
+.product-image-field small,.product-image-placeholder{color:#8494aa;font-size:10px;line-height:1.6;font-weight:500}
+.product-image-preview{display:block;width:min(100%,260px);height:190px;object-fit:contain;padding:10px;border:1px solid #e2eaf4;border-radius:9px;background:#f7faff}
+.product-image-preview[hidden],#remove-product-image[hidden]{display:none!important}
+.product-image-field #remove-product-image{justify-self:start;min-height:36px;font-size:10px}
