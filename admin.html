@@ -76,6 +76,13 @@
 <label class="customer-field">Nome do produto<input name="name" required maxlength="120" placeholder="Ex.: Nome do produto"></label>
 <label class="customer-field">Categoria<input name="category" value="Peptídeos" required></label>
 <label class="customer-field">Descrição<textarea name="description" rows="4" placeholder="Informações do produto"></textarea></label>
+<label class="customer-field product-image-field">Imagem do produto
+<input id="product-image-file" name="product_image" type="file" accept="image/png,image/jpeg,image/webp">
+<small>Envie JPG, PNG ou WebP de até 5 MB. Sem imagem, a loja usa o vial padrão com o nome do produto.</small>
+<span id="product-image-placeholder" class="product-image-placeholder">Nenhuma imagem personalizada selecionada.</span>
+<img id="product-image-preview" class="product-image-preview" alt="Pré-visualização da imagem do produto" hidden>
+<button type="button" class="button button-quiet" id="remove-product-image" hidden>Remover imagem e usar vial padrão</button>
+</label>
 <label class="customer-field">Status do produto<select name="active"><option value="true">Ativo — visível na loja</option><option value="false">Inativo — oculto na loja</option></select></label>
 </div>
 <div class="admin-modal-actions"><span id="product-message" role="status" aria-live="polite"></span><button type="button" class="button button-quiet" data-close-modal>Cancelar</button><button class="button button-primary" id="product-submit">Salvar produto <span aria-hidden="true">→</span></button></div>
