@@ -53,7 +53,7 @@
       const variants = variantsOf(product);
       const startingPrice = variants.length ? Math.min(...variants.map(v => Number(v.price || 0))) : null;
       const soldOut = variants.length > 0 && variants.every(v => Number(v.stock_quantity || 0) <= 0);
-      return '<article class="product-card"><button type="button" class="product-card-open" data-open-product="' + escapeHtml(product.id) + '" aria-label="Ver detalhes de ' + escapeHtml(product.name) + '"><div class="product-visual"><div class="product-vial"><img src="assets/images/vial-base-biolife.png" alt=""><div class="product-vial-label"><img src="assets/images/biovibe-logo.png" alt=""><strong>' + escapeHtml(product.name) + '</strong><small>FOR RESEARCH USE</small></div></div>' + (soldOut ? '<span class="product-stock-badge is-out">ESGOTADO</span>' : '') + '</div><div class="product-info"><span class="product-category">' + escapeHtml(product.category || "Biovibe") + '</span><h3>' + escapeHtml(product.name) + '</h3><p class="product-description">' + escapeHtml(product.short_description || product.description || "Consulte os detalhes e apresentações disponíveis.") + '</p><span class="product-card-cta">' + (variants.length ? "Ver apresentações e detalhes" : "Consultar produto") + ' <b>→</b></span><div class="product-card-price">' + (variants.length ? (soldOut ? "Todas as apresentações esgotadas" : "A partir de " + money(startingPrice)) : "Sem apresentações disponíveis") + '</div></div></button></article>';
+      return '<article class="product-card"><button type="button" class="product-card-open" data-open-product="' + escapeHtml(product.id) + '" aria-label="Ver detalhes de ' + escapeHtml(product.name) + '"><div class="product-visual">' + (product.image_url ? '<img class="product-custom-image" src="' + escapeHtml(product.image_url) + '" alt="' + escapeHtml(product.name) + '">' : '<div class="product-vial"><img src="assets/images/vial-base-biolife.png" alt=""><div class="product-vial-label"><img src="assets/images/biovibe-logo.png" alt=""><strong>' + escapeHtml(product.name) + '</strong><small>FOR RESEARCH USE</small></div></div>') + (soldOut ? '<span class="product-stock-badge is-out">ESGOTADO</span>' : '') + '</div><div class="product-info"><span class="product-category">' + escapeHtml(product.category || "Biovibe") + '</span><h3>' + escapeHtml(product.name) + '</h3><p class="product-description">' + escapeHtml(product.short_description || product.description || "Consulte os detalhes e apresentações disponíveis.") + '</p><span class="product-card-cta">' + (variants.length ? "Ver apresentações e detalhes" : "Consultar produto") + ' <b>→</b></span><div class="product-card-price">' + (variants.length ? (soldOut ? "Todas as apresentações esgotadas" : "A partir de " + money(startingPrice)) : "Sem apresentações disponíveis") + '</div></div></button></article>';
     }).join("");
   }
   let detailProductId = null;
@@ -82,6 +82,12 @@
     $("#detail-product-category").textContent = product.category || "BIOVIBE RESEARCH";
     $("#detail-product-name").textContent = product.name;
     $("#detail-vial-name").textContent = product.name;
+    const detailImage=$("#detail-product-image");
+    const detailVial=$(".product-detail-vial");
+    detailImage.hidden=!product.image_url;
+    detailImage.src=product.image_url||"";
+    detailImage.alt=product.name;
+    detailVial.hidden=!!product.image_url;
     $("#detail-product-description").textContent = product.description || product.short_description || "Consulte as apresentações disponíveis para este produto.";
     $("#detail-variant-select").innerHTML = variants.map(v => '<option value="' + escapeHtml(v.id) + '">' + escapeHtml(v.name || [v.quantity_value, v.quantity_unit].filter(Boolean).join(" ")) + ' — ' + (Number(v.stock_quantity || 0) > 0 ? money(v.price) : "Esgotado") + '</option>').join("");
     $("#detail-variant-select").disabled = !variants.length;
@@ -116,7 +122,7 @@
   }
   async function loadCatalog() {
     if (!supabase) { $("#product-grid").innerHTML = '<div class="catalog-loading">Não foi possível iniciar a conexão com o catálogo.</div>'; return; }
-    const { data, error } = await supabase.from("products").select("id,name,category,description,short_description,active,product_variants(id,name,quantity_value,quantity_unit,price,stock_quantity,active)").eq("active", true).order("name");
+    const { data, error } = await supabase.from("products").select("id,name,category,description,short_description,image_url,active,product_variants(id,name,quantity_value,quantity_unit,price,stock_quantity,active)").eq("active", true).order("name");
     if (error) { console.error("Erro ao carregar catálogo:", error); $("#product-grid").innerHTML = '<div class="catalog-loading">O catálogo está sendo configurado. Tente novamente em instantes.</div>'; return; }
     state.products = data || []; renderProductTicker(); renderFilters(); renderProducts();
   }
