@@ -538,3 +538,17 @@ body{background:var(--paper);color:var(--ink)}
     height:min(100%, 180px);
   }
 }
+
+
+/* Centraliza vertical e horizontalmente as imagens personalizadas dos cards. */
+#product-grid .product-visual{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+#product-grid .product-visual > img.product-custom-image{
+  flex:0 1 auto;
+  align-self:center;
+  margin:0 auto;
+  object-position:center center;
+}
