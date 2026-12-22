@@ -15,8 +15,8 @@
     *{box-sizing:border-box}
     body{margin:0;min-height:100vh;background:linear-gradient(135deg,#e7eaee 0%,#f8f9fa 24%,#dfe3e8 52%,#f5f6f7 76%,#e2e6ea 100%);color:var(--ink);font-family:"DM Sans",Arial,sans-serif;display:flex;flex-direction:column;position:relative}body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.22;background-image:repeating-linear-gradient(112deg,rgba(255,255,255,.55) 0,rgba(255,255,255,.55) 1px,rgba(110,124,140,.10) 2px,transparent 4px);background-size:7px 7px}
     .top{height:7px;background:linear-gradient(90deg,#9ca8b5,#f8fafc 28%,#aab4bf 52%,#f8fafc 76%,#8d9aa8)}
-    header{height:82px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center;padding:0 22px}
-    header img{width:148px;max-height:54px;object-fit:contain}
+    header{min-height:154px;background:linear-gradient(180deg,rgba(255,255,255,.88),rgba(239,242,245,.78));border-bottom:1px solid rgba(151,163,176,.45);display:flex;align-items:center;justify-content:center;padding:22px}
+    header img{width:min(310px,72vw);max-height:112px;object-fit:contain;filter:drop-shadow(0 5px 10px rgba(24,48,82,.10))}
     main{width:min(100% - 32px,680px);margin:62px auto 56px;flex:1}
     .eyebrow{text-align:center;color:#3476c8;font-size:10px;font-weight:800;letter-spacing:.2em}
     h1{font:500 clamp(32px,5vw,45px)/1.12 Georgia,serif;text-align:center;margin:14px 0 12px;color:var(--navy);letter-spacing:-.035em}
