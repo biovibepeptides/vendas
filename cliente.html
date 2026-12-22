@@ -46,12 +46,12 @@
 <section id="orders-view" class="orders-dashboard" hidden>
 <div class="customer-heading">
 <div><span class="eyebrow">PAINEL DO CLIENTE</span><h1>Olá, <span id="customer-name">cliente</span>.</h1><p>Que bom ter você por aqui. Veja o andamento das suas compras.</p></div>
-<div class="customer-heading-actions"><a class="button button-primary" href="index.html">Explorar catálogo <span aria-hidden="true">→</span></a><button class="button button-quiet" id="sign-out">Sair da conta</button></div>
+<div class="customer-heading-actions"><a id="customer-admin-link" class="button button-quiet" href="admin.html" hidden>Administração ↗</a><a class="button button-primary" href="index.html">Explorar catálogo <span aria-hidden="true">→</span></a><button class="button button-quiet" id="sign-out">Sair da conta</button></div>
 </div>
 <div class="orders-section-heading"><div><span class="eyebrow">HISTÓRICO DE COMPRAS</span><h2>Meus pedidos</h2></div><span class="orders-note">Seus pedidos e atualizações em um só lugar</span></div>
 <div id="orders-list" class="orders-list"></div>
 </section>
 </main>
 <footer class="site-footer customer-footer"><a class="footer-brand" href="./"><img src="assets/images/biovibe-logo.png" alt="Biovibe"></a><small>Produtos destinados exclusivamente à pesquisa. Não destinados ao uso humano ou veterinário.</small></footer>
-</body>
+<div id="admin-welcome-modal" class="admin-welcome-modal" hidden><section class="admin-welcome-card" role="dialog" aria-modal="true" aria-labelledby="admin-welcome-title"><div class="admin-welcome-icon">✦</div><span class="admin-welcome-kicker">ACESSO ADMINISTRATIVO</span><h2 id="admin-welcome-title">Olá, administrador.</h2><p>Identificamos que sua conta possui permissões administrativas. Você pode acessar o painel de gestão do sistema ou continuar normalmente na área do cliente.</p><div class="admin-welcome-actions"><button type="button" id="admin-welcome-go" class="button button-primary">Ir para administração <span aria-hidden="true">→</span></button><button type="button" id="admin-welcome-client" class="button button-quiet">Continuar na área do cliente</button></div></section></div></body>
 </html>
