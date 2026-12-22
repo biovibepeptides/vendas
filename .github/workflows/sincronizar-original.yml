@@ -1,0 +1,38 @@
+
+name: Sincronizar com repositório original
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sincronizar:
+    name: Buscar atualizações do original
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar repositório de destino
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Configurar Git
+        run: |
+          git config user.name "GitHub Actions"
+          git config user.email "actions@github.com"
+
+      - name: Buscar atualizações do original
+        run: |
+          git remote add upstream https://github.com/joaoguilhermesilva7020/biovibe-vendas.git
+          git fetch upstream main
+
+      - name: Incorporar atualizações
+        run: |
+          git merge --no-edit upstream/main
+
+      - name: Enviar atualizações
+        run: |
+          git push origin main
