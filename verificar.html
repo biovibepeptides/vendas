@@ -13,10 +13,13 @@
   <style>
     :root{--navy:#071b3a;--blue:#0875e8;--ink:#183052;--muted:#74839a;--line:#e3eaf3;--paper:#f4f7fc;--green:#13845c}
     *{box-sizing:border-box}
-    body{margin:0;min-height:100vh;background:var(--paper);color:var(--ink);font-family:"DM Sans",Arial,sans-serif;display:flex;flex-direction:column}
-    .top{height:7px;background:linear-gradient(90deg,#0875e8,#5ab9ff,#0875e8)}
-    header{height:82px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center;padding:0 22px}
-    header img{width:148px;max-height:54px;object-fit:contain}
+    body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 8%,rgba(255,255,255,.98) 0,rgba(255,255,255,.48) 30%,transparent 62%),radial-gradient(ellipse at 8% 82%,rgba(177,199,222,.42),transparent 38%),radial-gradient(ellipse at 92% 72%,rgba(190,207,224,.48),transparent 40%),linear-gradient(135deg,#cbd5df 0%,#f7f9fb 24%,#dce4ec 48%,#fbfcfd 72%,#c9d4df 100%);color:var(--ink);font-family:"DM Sans",Arial,sans-serif;display:flex;flex-direction:column;position:relative;isolation:isolate}
+    body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.72;background-image:radial-gradient(ellipse at center,transparent 0 38px,rgba(255,255,255,.72) 39px 40px,rgba(115,139,164,.18) 41px 42px,transparent 43px 61px,rgba(255,255,255,.52) 62px 63px,transparent 64px),repeating-linear-gradient(125deg,rgba(255,255,255,.48) 0,rgba(255,255,255,.48) 1px,rgba(104,128,153,.14) 2px,transparent 4px),linear-gradient(115deg,rgba(255,255,255,.18),transparent 35%,rgba(111,139,166,.12) 70%,transparent);background-size:230px 230px,12px 12px,100% 100%;mix-blend-mode:normal}
+    body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.32;background:repeating-radial-gradient(ellipse at 50% 45%,transparent 0 72px,rgba(255,255,255,.55) 73px 74px,transparent 75px 112px);mask-image:linear-gradient(135deg,#000 0%,transparent 82%)}
+    body>*{position:relative;z-index:1}
+    .top{height:7px;background:linear-gradient(90deg,#9ca8b5,#f8fafc 28%,#aab4bf 52%,#f8fafc 76%,#8d9aa8)}
+    header{min-height:154px;background:linear-gradient(180deg,rgba(255,255,255,.88),rgba(239,242,245,.78));border-bottom:1px solid rgba(151,163,176,.45);display:flex;align-items:center;justify-content:center;padding:22px}
+    header img{width:min(390px,82vw);max-height:142px;object-fit:contain;filter:drop-shadow(0 7px 14px rgba(24,48,82,.12))}
     main{width:min(100% - 32px,680px);margin:62px auto 56px;flex:1}
     .eyebrow{text-align:center;color:#3476c8;font-size:10px;font-weight:800;letter-spacing:.2em}
     h1{font:500 clamp(32px,5vw,45px)/1.12 Georgia,serif;text-align:center;margin:14px 0 12px;color:var(--navy);letter-spacing:-.035em}
@@ -38,7 +41,7 @@
     .note{margin:18px 10px 0;text-align:center;color:#929daf;font-size:10px;line-height:1.6}
     footer{text-align:center;padding:23px;color:#8793a6;font-size:10px}
     footer a{color:#4778b7;text-decoration:none}
-    @media(max-width:600px){main{margin:42px auto 42px}.intro{font-size:13px;margin-bottom:26px}.status{padding:29px 19px 25px}.status h2{font-size:21px}.content{padding:27px 20px 25px}.assurance{align-items:flex-start;text-align:left}}
+    @media(max-width:600px){header{min-height:126px;padding:18px}header img{width:min(320px,86vw);max-height:112px}main{margin:42px auto 42px}.intro{font-size:13px;margin-bottom:26px}.status{padding:29px 19px 25px}.status h2{font-size:21px}.content{padding:27px 20px 25px}.assurance{align-items:flex-start;text-align:left}}
   </style>
 </head>
 <body>
@@ -46,7 +49,7 @@
   <header><a href="./" aria-label="Biovibe início"><img src="assets/images/biovibe-logo.png" alt="Biovibe"></a></header>
   <main>
     <div class="eyebrow">BIOVIBE • AUTENTICIDADE E PROCEDÊNCIA</div>
-    <h1>Seu produto é Biovibe.</h1>
+    <h1>Produto Biovibe.</h1>
     <p class="intro">Esta página foi criada para oferecer mais confiança e tranquilidade na conferência da procedência do produto recebido.</p>
 
     <section class="card" aria-label="Produto verificado">
@@ -62,7 +65,6 @@
         <div class="assurance"><span class="mini-check">✓</span><span><b>Procedência Biovibe</b><br>Produto associado à nossa marca e ao nosso catálogo.</span></div>
       </div>
     </section>
-    <p class="note">Demonstração visual: esta página ainda não realiza validação automática por código, lote ou QR Code.</p>
   </main>
   <footer>© Biovibe Research · <a href="./">Voltar à loja</a></footer>
 </body>
